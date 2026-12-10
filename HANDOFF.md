@@ -64,7 +64,7 @@ Web app: `npm test` (starts `tests/serve.py`).
 
 ## Current state
 
-The design was signed off on 2026-12-09 (seven boards in `design/been-a-while-ember-*.png`, look "Ember"). Building was in eight stages; **all eight are committed on branch `ember-redesign` (`b8240ca`), pushed to GitHub on 2026-12-10 and not merged into `main`**:
+The design was signed off on 2026-12-09 (seven boards in `design/been-a-while-ember-*.png`, look "Ember"). Building was in eight stages; **all eight are on `main`** (`b8240ca`, merged on 2026-12-10 as `abe1a61` through pull request 1). The branch `ember-redesign` still exists on GitHub and is no longer needed:
 
 1. Rules and look: groups (Family, Close friends, Colleagues, Other; stored as tiers A to D), a person's own pace, the ring, time wording that rounds down, a capped daily list, Later (one week, with Undo), birthdays, first-day arrivals.
 2. Daily loop: Today in every state, Person, the "Did you get in touch?" sheet, the quiet finish.
@@ -99,7 +99,7 @@ Still to build: Mac widgets (they need the Mac's data file moved into an app gro
 ## Recently shipped
 
 No build of the redesign has been published: there is no TestFlight build. The code is on GitHub, which is a public repository.
-- 2026-12-10 `b8240ca` (branch `ember-redesign`, pushed) — the whole Ember redesign, stages 1 to 8
+- 2026-12-10 `abe1a61` — merged the whole Ember redesign, stages 1 to 8 (`b8240ca`), into `main`. The web app's tests passed first; the live web app redeployed unchanged (still version 8)
 
 Last commits on `main`:
 - 2026-11 `63b7d3e` — Mac: Open at login switch in Settings
@@ -113,7 +113,7 @@ Last commits on `main`:
 - [ ] Run the Mac app once from Xcode and say how it looks (or allow it to be launched here): the Mac layout is built from the iPad's but unseen — waiting on: the user
 - [ ] Stage 6 differences from the board: the sidebar's selected row is coral only while the sidebar has focus (the system's behaviour), and Settings in the sidebar has an icon — waiting on: the user
 - [ ] Try stages 1 to 6 on the phone and iPad and say what feels wrong. Before the first run, keep a backup from the old build (Settings, Back up and export): this build moves the data file — waiting on: the user
-- [ ] Decide when `ember-redesign` merges into `main`. It is open as a draft pull request, https://github.com/iamarunr/keep-in-touch/pull/1, kept as a draft until the app has been tried on a real iPhone or iPad. Merging changes no web file, but `main` is what Cloudflare Pages deploys from, so it would redeploy the same web app — waiting on: the user's go-ahead
+- [ ] The redesign was merged on the user's word before anything had run on a real device, so "try it on the phone and iPad" below is now the first real check of what is on `main`. The branch `ember-redesign` can be deleted on GitHub — waiting on: the user
 - [ ] Two untracked files were left out of the commit because they predate the redesign: `.claude/launch.json` and `package-lock.json` — waiting on: the user (keep, commit or delete)
 - [ ] Three stage 5 choices not on the boards: "Hide names in reminders" also hides names on the Lock Screen widgets; Siri phrases never contain a person's name (a person is picked from a list); Undo on the wide widget lasts 60 seconds — waiting on: the user
 - [ ] Suggestions in the chooser use only what iOS exposes on a contact card (birthday, photo, nickname). The boards showed "Added this year" and "Brother", which iOS does not let an app read. Accept or redesign — waiting on: the user
@@ -152,7 +152,7 @@ Last commits on `main`:
 - **Text that isn't translated gives no warning.** A literal handed to a `String` parameter (`LabeledContent("…", value: "Up to \(n)")`, `Text(message ?? "…")`) compiles and shows English in every language. Use `Text("…")` or `String(localized:)`. Three of these were found on 2026-12-10 by listing every string literal in the code against the keys the compiler extracted.
 - **The accessibility audit reads the screen as a picture.** It fails contrast on a list that is still fading in, and on rows seen through the glass tab bar; the test waits for each screen to settle and files those under "to look at". Its "text clipped" notes are raised for rows that are whole.
 - **Running the UI tests shuts the simulator down afterwards** (iPhone 16 Pro Max here); boot it again before using it.
-- **Drawing pictures here:** Playwright's own browser download is out of step with the installed package; point it at the browser already in `~/Library/Caches/ms-playwright` with `executablePath`. `ffmpeg` here has no text drawing.
+- **`npm test` can't start its browser on this Mac** until `npx playwright install` is run (a download): the installed Playwright package wants a browser build that isn't in `~/Library/Caches/ms-playwright`. On 2026-12-10 the tests were run, and passed, by preloading a three-line script that makes `chromium.launch` use the build that is there (`NODE_OPTIONS="--require <script>" npm test`). The same `executablePath` trick draws the icon and the boards. `ffmpeg` here has no text drawing.
 - **Models stay CloudKit-ready**: every property has a default, relationships are optional, no unique constraints.
 - **Today's list is worked out from dates, not stored**: people you were in touch with today, or moved to Later today, use up places. `DailyList.build` in the core package is the one place for that rule.
 - Web app gotchas (service worker shell under `./`, bumping `APP_VERSION` and `VERSION` together, per-browser storage) are in `CLAUDE.md` and git history.
