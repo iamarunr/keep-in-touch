@@ -1,0 +1,72 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSContactsUsageDescription" : {
+      "comment" : "Shown by iOS when it asks to see contacts",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Been a While shows your contacts so you can search them and pick who to keep in touch with. Only the people you pick are saved."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Been a While zeigt deine Kontakte, damit du sie durchsuchen und auswählen kannst, mit wem du in Kontakt bleiben möchtest. Gesichert werden nur die Personen, die du auswählst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Been a While muestra tus contactos para que puedas buscar en ellos y elegir con quién quieres seguir en contacto. Solo se guardan las personas que eliges."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Been a While affiche vos contacts pour que vous puissiez y faire une recherche et choisir avec qui garder le lien. Seules les personnes que vous choisissez sont enregistrées."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Been a While mostra i tuoi contatti così puoi cercarli e scegliere con chi restare in contatto. Vengono salvate solo le persone che scegli."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Been a While mostra seus contatos para você buscar e escolher com quem quer manter contato. Só as pessoas que você escolhe são salvas."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Been a Whileは、連絡を取り合いたい人を検索して選べるように連絡先を表示します。保存されるのは選んだ人だけです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "연락처를 검색해 꾸준히 연락할 사람을 고를 수 있도록 Been a While이 연락처를 보여 줘요. 선택한 사람만 저장돼요."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Been a While 会显示你的通讯录，方便你搜索并选出想常联系的人。只会保存你选的人。"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Been a While आपके संपर्क दिखाता है, ताकि आप उनमें खोजकर चुन सकें कि किन लोगों के क़रीब रहना है। सिर्फ़ आपके चुने हुए लोग सहेजे जाते हैं।"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

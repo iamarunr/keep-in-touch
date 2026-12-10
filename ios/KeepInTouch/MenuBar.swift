@@ -4,89 +4,98 @@ import SwiftData
 import SwiftUI
 import KeepInTouchCore
 
-/// The icon in the Mac menu bar, with the number of people due beside it.
+/// The item in the Mac menu bar, with the number of people on today's list beside it.
 struct MenuBarLabel: View {
     @Query private var people: [Person]
+    @AppStorage(Keys.perDay) private var perDay = Keys.defaultPerDay
 
     var body: some View {
-        let due = people.filter { $0.nextContact <= Day.today().iso }.count
-        Image(systemName: "person.2.fill")
-        if due > 0 { Text("\(due)") }
+        let count = TodayList(people: people, today: .today(), perDay: perDay).shown.count
+        Image(systemName: "circle.dotted")
+        if count > 0 { Text("\(count)") }
     }
 }
 
-/// The panel under the menu bar icon: who's due, with the same actions as the Today list.
+/// The panel under the menu bar item: today's list, with a circle to tap once you've been in touch.
 struct MenuBarView: View {
     @Query private var people: [Person]
+    @AppStorage(Keys.perDay) private var perDay = Keys.defaultPerDay
     @Environment(\.modelContext) private var context
     @Environment(\.openWindow) private var openWindow
-    /// The way each person was last reached from this panel, used when "Checked in" is pressed.
-    @State private var channels: [PersistentIdentifier: String] = [:]
+    @Environment(\.openSettings) private var openSettings
 
     var body: some View {
         let today = Day.today()
-        let due = people.filter { $0.nextContact <= today.iso }.byTierThenDue()
+        let cadences = Keys.cadences()
+        let list = TodayList(people: people, today: today, perDay: perDay)
         VStack(alignment: .leading, spacing: 0) {
-            Text(due.isEmpty ? "All caught up" : "\(due.count) due to contact")
-                .font(.headline)
-                .padding(.horizontal, 14).padding(.top, 12).padding(.bottom, 8)
-            if due.isEmpty {
-                Text(nextUp(today: today))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                    .padding(.horizontal, 14).padding(.bottom, 12)
+            HStack {
+                Text("Today")
+                Spacer()
+                if !list.shown.isEmpty { Text(Wording.people(list.shown.count)) }
+            }
+            .font(.footnote.weight(.semibold)).foregroundStyle(Ember.muted)
+            .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 6)
+
+            if list.shown.isEmpty {
+                Text(list.done.isEmpty ? "No one today" : "That's everyone for today")
+                    .font(.headline).foregroundStyle(Ember.text)
+                    .padding(.horizontal, 16).padding(.bottom, 12)
             } else {
                 ScrollView {
-                    VStack(spacing: 8) {
-                        ForEach(due) { person in row(person, today: today) }
+                    VStack(spacing: 0) {
+                        ForEach(list.shown) { person in
+                            HStack(spacing: 10) {
+                                WarmthRing(fraction: person.warmth(today: today, cadences: cadences), initials: person.initials, size: 38)
+                                VStack(alignment: .leading, spacing: 0) {
+                                    Text(person.name).font(.callout.weight(.semibold)).foregroundStyle(Ember.text).lineLimit(1)
+                                    Text(person.timeLine(today: today)).font(.footnote).foregroundStyle(Ember.muted)
+                                }
+                                Spacer(minLength: 8)
+                                Button {
+                                    person.logContact(on: today, channel: "Other", note: "", context: context)
+                                } label: {
+                                    Circle().strokeBorder(Ember.edge, lineWidth: 2).frame(width: 32, height: 32)
+                                        .contentShape(Circle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel("I got in touch")
+                                .help("I got in touch")
+                            }
+                            .padding(.vertical, 8).padding(.horizontal, 16)
+                            .accessibilityElement(children: .combine)
+                        }
                     }
-                    .padding(.horizontal, 10).padding(.bottom, 10)
                 }
-                .frame(maxHeight: 440)
+                .frame(maxHeight: 380)
             }
-            Divider()
-            HStack {
-                Button("Open Been a While") {
+            Divider().overlay(Ember.line).padding(.top, 4)
+            VStack(alignment: .leading, spacing: 0) {
+                item("Open Been a While") {
                     openWindow(id: "main")
                     NSApp.activate(ignoringOtherApps: true)
                 }
-                Spacer()
-                Button("Quit") { NSApp.terminate(nil) }
+                item("Settings…") {
+                    openSettings()
+                    NSApp.activate(ignoringOtherApps: true)
+                }
+                item("Quit") { NSApp.terminate(nil) }
             }
-            .padding(10)
+            .padding(.vertical, 6)
         }
         .frame(width: 340)
-        .environment(\.cadences, Keys.cadences())
+        .background(Ember.card)
+        .environment(\.cadences, cadences)
     }
 
-    private func row(_ person: Person, today: Day) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                TierBadge(tier: person.tier)
-                Text(person.name).font(.body.weight(.semibold)).lineLimit(1)
-                Spacer()
-                Text(dueText(person, today: today))
-                    .font(.footnote)
-                    .foregroundStyle(person.nextDay < today ? Color.accentColor : .secondary)
-            }
-            ReachOutRow(person: person) { channels[person.persistentModelID] = $0 }
-            HStack(spacing: 8) {
-                Button("Checked in", systemImage: "checkmark") {
-                    person.logCheckIn(channel: channels[person.persistentModelID] ?? "Message", note: "", context: context)
-                }
-                .buttonStyle(.borderedProminent)
-                Button("Snooze a week") { person.snooze(days: 7) }
-            }
-            .font(.subheadline)
+    private func item(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title).font(.callout).foregroundStyle(Ember.text)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 16).padding(.vertical, 6)
+                .contentShape(Rectangle())
         }
-        .padding(10)
-        .background(Color.cardBackground, in: RoundedRectangle(cornerRadius: 10))
-    }
-
-    private func nextUp(today: Day) -> String {
-        guard let next = people.min(by: { $0.nextContact < $1.nextContact }) else {
-            return "No one here yet. Open Been a While to add people."
-        }
-        return "Next up: \(next.name), \(Day.relative(today.days(until: next.nextDay)))."
+        .buttonStyle(.plain)
     }
 }
 #endif

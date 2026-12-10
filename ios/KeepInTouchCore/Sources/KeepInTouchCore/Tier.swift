@@ -1,19 +1,17 @@
 import Foundation
 
-/// Derek Sivers' four lists: how important someone is decides how often to check in.
+/// The four groups. A person's group decides how often they come up, unless they have their own pace.
+/// The stored values are still "A" to "D", from Derek Sivers' four lists, so data from older builds
+/// and from the web app's backups reads unchanged.
 public enum Tier: String, CaseIterable, Codable, Sendable, Identifiable {
     case a = "A", b = "B", c = "C", d = "D"
 
     public var id: String { rawValue }
+}
 
-    public var label: String {
-        switch self {
-        case .a: "Very important"
-        case .b: "Important"
-        case .c: "Most people"
-        case .d: "Demoted"
-        }
-    }
+/// What a number of days is counted in when it is put into words.
+public enum PaceUnit: Sendable, Equatable {
+    case day, week, month, year
 }
 
 /// Days between check-ins for each tier.
@@ -38,27 +36,13 @@ public struct Cadences: Equatable, Sendable {
     }
 
     /// The amount and unit a number of days reads best as: 21 is 3 weeks, 60 is 2 months, 365 is 1 year.
-    private static func parts(days n: Int) -> (count: Int, unit: String, short: String) {
-        if n % 7 == 0 && n < 70 { return (n / 7, "week", "w") }
-        if (360...366).contains(n) { return (1, "year", "y") }
-        if n % 365 == 0 { return (n / 365, "year", "y") }
-        if n >= 58 { return (Int((Double(n) / 30.4).rounded()), "month", "mo") }
-        return (n, "day", "d")
+    /// The words themselves ("Every 3 weeks") are the app's, in `Wording`, so they can be translated.
+    public static func parts(days: Int) -> (count: Int, unit: PaceUnit) {
+        let n = max(1, days)
+        if n % 7 == 0 && n < 70 { return (n / 7, .week) }
+        if (360...366).contains(n) { return (1, .year) }
+        if n % 365 == 0 { return (n / 365, .year) }
+        if n >= 58 { return (Int((Double(n) / 30.4).rounded()), .month) }
+        return (n, .day)
     }
-
-    /// "Every 3 weeks", "Every 2 months", "Once a year".
-    public static func every(days n: Int) -> String {
-        let p = parts(days: n)
-        if p.count == 1 { return p.unit == "year" ? "Once a year" : "Every \(p.unit)" }
-        return "Every \(p.count) \(p.unit)s"
-    }
-
-    /// "3w", "2mo", "1y": short enough for a badge.
-    public static func short(days n: Int) -> String {
-        let p = parts(days: n)
-        return "\(p.count)\(p.short)"
-    }
-
-    public func title(for tier: Tier) -> String { Cadences.every(days: days(for: tier)) }
-    public func short(for tier: Tier) -> String { Cadences.short(days: days(for: tier)) }
 }
