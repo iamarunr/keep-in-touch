@@ -60,11 +60,11 @@ Web app: `npm test` (starts `tests/serve.py`).
 
 - iOS/Mac: nothing is published. Builds run from Xcode on the user's devices. Before any TestFlight build, the CloudKit schema has to be deployed to production in the CloudKit console; five `Person` fields were added on 2026-12-09 (`ownPace`, `birthdayMonth`, `birthdayDay`, `howMet`, `laterOn`).
 - The first build on a real iPhone after stage 5 needs the app group `group.<bundle ID>`. With automatic signing Xcode registers it when the user builds; it may ask once.
-- Web: push to `main`, Cloudflare Pages deploys by itself.
+- Web: push to `main`, Cloudflare Pages deploys by itself. A push to any other branch builds a preview of the web app at its own address (GitHub shows it as the "Cloudflare Pages" check on the commit) and leaves the live site alone.
 
 ## Current state
 
-The design was signed off on 2026-12-09 (seven boards in `design/been-a-while-ember-*.png`, look "Ember"). Building was in eight stages; **all eight are committed on branch `ember-redesign` (`b8240ca`), which is not pushed and not merged into `main`**:
+The design was signed off on 2026-12-09 (seven boards in `design/been-a-while-ember-*.png`, look "Ember"). Building was in eight stages; **all eight are committed on branch `ember-redesign` (`b8240ca`), pushed to GitHub on 2026-12-10 and not merged into `main`**:
 
 1. Rules and look: groups (Family, Close friends, Colleagues, Other; stored as tiers A to D), a person's own pace, the ring, time wording that rounds down, a capped daily list, Later (one week, with Undo), birthdays, first-day arrivals.
 2. Daily loop: Today in every state, Person, the "Did you get in touch?" sheet, the quiet finish.
@@ -98,8 +98,8 @@ Still to build: Mac widgets (they need the Mac's data file moved into an app gro
 
 ## Recently shipped
 
-Nothing from the redesign is published: no TestFlight build, and the branch is local only.
-- 2026-12-10 `b8240ca` (branch `ember-redesign`, not pushed) — the whole Ember redesign, stages 1 to 8
+No build of the redesign has been published: there is no TestFlight build. The code is on GitHub, which is a public repository.
+- 2026-12-10 `b8240ca` (branch `ember-redesign`, pushed) — the whole Ember redesign, stages 1 to 8
 
 Last commits on `main`:
 - 2026-11 `63b7d3e` — Mac: Open at login switch in Settings
@@ -113,7 +113,7 @@ Last commits on `main`:
 - [ ] Run the Mac app once from Xcode and say how it looks (or allow it to be launched here): the Mac layout is built from the iPad's but unseen — waiting on: the user
 - [ ] Stage 6 differences from the board: the sidebar's selected row is coral only while the sidebar has focus (the system's behaviour), and Settings in the sidebar has an icon — waiting on: the user
 - [ ] Try stages 1 to 6 on the phone and iPad and say what feels wrong. Before the first run, keep a backup from the old build (Settings, Back up and export): this build moves the data file — waiting on: the user
-- [ ] Push `ember-redesign` and decide when it merges into `main`. Pushing publishes the code to the GitHub repository; merging does not change the live web app by itself, but `main` is what Cloudflare Pages deploys from — waiting on: the user's go-ahead
+- [ ] Decide when `ember-redesign` merges into `main` (a pull request can be opened at any time). Merging changes no web file, but `main` is what Cloudflare Pages deploys from, so it would redeploy the same web app — waiting on: the user's go-ahead
 - [ ] Two untracked files were left out of the commit because they predate the redesign: `.claude/launch.json` and `package-lock.json` — waiting on: the user (keep, commit or delete)
 - [ ] Three stage 5 choices not on the boards: "Hide names in reminders" also hides names on the Lock Screen widgets; Siri phrases never contain a person's name (a person is picked from a list); Undo on the wide widget lasts 60 seconds — waiting on: the user
 - [ ] Suggestions in the chooser use only what iOS exposes on a contact card (birthday, photo, nickname). The boards showed "Added this year" and "Brother", which iOS does not let an app read. Accept or redesign — waiting on: the user
