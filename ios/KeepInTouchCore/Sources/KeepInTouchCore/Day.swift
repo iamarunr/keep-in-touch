@@ -51,18 +51,4 @@ public struct Day: Hashable, Comparable, Sendable, CustomStringConvertible {
 
     public static func < (l: Day, r: Day) -> Bool { l.iso < r.iso }
     public var description: String { iso }
-
-    /// "today", "in 3 weeks", "5 days ago". `n` is days from today; negative is the past.
-    public static func relative(_ n: Int) -> String {
-        if n == 0 { return "today" }
-        if n == 1 { return "tomorrow" }
-        if n == -1 { return "yesterday" }
-        let a = abs(n)
-        let t: String
-        if a < 14 { t = "\(a) days" }
-        else if a < 60 { t = "\(Int((Double(a) / 7).rounded())) weeks" }
-        else if a < 365 { t = "\(Int((Double(a) / 30.4).rounded())) months" }
-        else { t = "\((Double(a) / 36.5).rounded() / 10) years" }
-        return n < 0 ? "\(t) ago" : "in \(t)"
-    }
 }

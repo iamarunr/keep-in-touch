@@ -8,17 +8,153 @@
 
 /* Begin PBXBuildFile section */
 		C0FFEE000000000000000301 /* KeepInTouchCore in Frameworks */ = {isa = PBXBuildFile; productRef = C0FFEE000000000000000802 /* KeepInTouchCore */; };
+		C0FFEE000000000000000302 /* KeepInTouchCore in Frameworks */ = {isa = PBXBuildFile; productRef = C0FFEE000000000000000803 /* KeepInTouchCore */; };
+		C0FFEE000000000000000303 /* BeenAWhileWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C0FFEE000000000000000103 /* BeenAWhileWidgets.appex */; platformFilters = (ios, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C0FFEE000000000000000304 /* KeepInTouchCore in Frameworks */ = {isa = PBXBuildFile; productRef = C0FFEE000000000000000804 /* KeepInTouchCore */; };
+		C0FFEE000000000000000305 /* KeepInTouchCore in Frameworks */ = {isa = PBXBuildFile; productRef = C0FFEE000000000000000805 /* KeepInTouchCore */; };
+		C0FFEE000000000000000306 /* BeenAWhileWatchFace.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C0FFEE000000000000000105 /* BeenAWhileWatchFace.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C0FFEE000000000000000307 /* BeenAWhileWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C0FFEE000000000000000104 /* BeenAWhileWatch.app */; platformFilters = (ios, ); settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		C0FFEE000000000000000A01 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C0FFEE000000000000000701 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0FFEE000000000000000602;
+			remoteInfo = BeenAWhileWidgets;
+		};
+		C0FFEE000000000000000A03 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C0FFEE000000000000000701 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0FFEE000000000000000603;
+			remoteInfo = BeenAWhileWatch;
+		};
+		C0FFEE000000000000000A05 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C0FFEE000000000000000701 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0FFEE000000000000000604;
+			remoteInfo = BeenAWhileWatchFace;
+		};
+		C0FFEE000000000000000A07 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C0FFEE000000000000000701 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C0FFEE000000000000000601;
+			remoteInfo = KeepInTouch;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C0FFEE000000000000000404 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C0FFEE000000000000000303 /* BeenAWhileWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000405 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				C0FFEE000000000000000307 /* BeenAWhileWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000424 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C0FFEE000000000000000306 /* BeenAWhileWatchFace.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		C0FFEE000000000000000104 /* BeenAWhileWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BeenAWhileWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0FFEE000000000000000105 /* BeenAWhileWatchFace.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BeenAWhileWatchFace.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C0FFEE000000000000000106 /* BeenAWhileUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BeenAWhileUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0FFEE000000000000000101 /* KeepInTouch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KeepInTouch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C0FFEE000000000000000102 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
+		C0FFEE000000000000000103 /* BeenAWhileWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BeenAWhileWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		C0FFEE000000000000000B01 /* Exceptions for "Common" folder in "BeenAWhileWatch" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models.swift,
+				Settings.swift,
+				Store.swift,
+				TodayList.swift,
+				WidgetActions.swift,
+			);
+			target = C0FFEE000000000000000603 /* BeenAWhileWatch */;
+		};
+		C0FFEE000000000000000B02 /* Exceptions for "Common" folder in "BeenAWhileWatchFace" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Models.swift,
+				Settings.swift,
+				Store.swift,
+				TodayList.swift,
+				WidgetActions.swift,
+			);
+			target = C0FFEE000000000000000604 /* BeenAWhileWatchFace */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		C0FFEE000000000000000201 /* KeepInTouch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = KeepInTouch;
+			sourceTree = "<group>";
+		};
+		C0FFEE000000000000000202 /* Common */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				C0FFEE000000000000000B01 /* Exceptions for "Common" folder in "BeenAWhileWatch" target */,
+				C0FFEE000000000000000B02 /* Exceptions for "Common" folder in "BeenAWhileWatchFace" target */,
+			);
+			path = Common;
+			sourceTree = "<group>";
+		};
+		C0FFEE000000000000000204 /* Watch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		C0FFEE000000000000000205 /* WatchFace */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WatchFace;
+			sourceTree = "<group>";
+		};
+		C0FFEE000000000000000206 /* WatchCommon */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WatchCommon;
+			sourceTree = "<group>";
+		};
+		C0FFEE000000000000000207 /* UITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		C0FFEE000000000000000203 /* Widgets */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Widgets;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -32,6 +168,37 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C0FFEE000000000000000412 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0FFEE000000000000000302 /* KeepInTouchCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000422 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0FFEE000000000000000304 /* KeepInTouchCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000432 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0FFEE000000000000000305 /* KeepInTouchCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000442 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -40,6 +207,12 @@
 			children = (
 				C0FFEE000000000000000102 /* Config.xcconfig */,
 				C0FFEE000000000000000201 /* KeepInTouch */,
+				C0FFEE000000000000000202 /* Common */,
+				C0FFEE000000000000000203 /* Widgets */,
+				C0FFEE000000000000000204 /* Watch */,
+				C0FFEE000000000000000205 /* WatchFace */,
+				C0FFEE000000000000000206 /* WatchCommon */,
+				C0FFEE000000000000000207 /* UITests */,
 				C0FFEE000000000000000502 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -48,6 +221,10 @@
 			isa = PBXGroup;
 			children = (
 				C0FFEE000000000000000101 /* KeepInTouch.app */,
+				C0FFEE000000000000000103 /* BeenAWhileWidgets.appex */,
+				C0FFEE000000000000000104 /* BeenAWhileWatch.app */,
+				C0FFEE000000000000000105 /* BeenAWhileWatchFace.appex */,
+				C0FFEE000000000000000106 /* BeenAWhileUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -62,13 +239,18 @@
 				C0FFEE000000000000000401 /* Sources */,
 				C0FFEE000000000000000402 /* Frameworks */,
 				C0FFEE000000000000000403 /* Resources */,
+				C0FFEE000000000000000404 /* Embed Foundation Extensions */,
+				C0FFEE000000000000000405 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C0FFEE000000000000000A02 /* PBXTargetDependency */,
+				C0FFEE000000000000000A04 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C0FFEE000000000000000201 /* KeepInTouch */,
+				C0FFEE000000000000000202 /* Common */,
 			);
 			name = KeepInTouch;
 			packageProductDependencies = (
@@ -77,6 +259,103 @@
 			productName = KeepInTouch;
 			productReference = C0FFEE000000000000000101 /* KeepInTouch.app */;
 			productType = "com.apple.product-type.application";
+		};
+		C0FFEE000000000000000602 /* BeenAWhileWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0FFEE000000000000000908 /* Build configuration list for PBXNativeTarget "BeenAWhileWidgets" */;
+			buildPhases = (
+				C0FFEE000000000000000411 /* Sources */,
+				C0FFEE000000000000000412 /* Frameworks */,
+				C0FFEE000000000000000413 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C0FFEE000000000000000202 /* Common */,
+				C0FFEE000000000000000203 /* Widgets */,
+			);
+			name = BeenAWhileWidgets;
+			packageProductDependencies = (
+				C0FFEE000000000000000803 /* KeepInTouchCore */,
+			);
+			productName = BeenAWhileWidgets;
+			productReference = C0FFEE000000000000000103 /* BeenAWhileWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C0FFEE000000000000000603 /* BeenAWhileWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0FFEE00000000000000090B /* Build configuration list for PBXNativeTarget "BeenAWhileWatch" */;
+			buildPhases = (
+				C0FFEE000000000000000421 /* Sources */,
+				C0FFEE000000000000000422 /* Frameworks */,
+				C0FFEE000000000000000423 /* Resources */,
+				C0FFEE000000000000000424 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C0FFEE000000000000000A06 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C0FFEE000000000000000202 /* Common */,
+				C0FFEE000000000000000204 /* Watch */,
+				C0FFEE000000000000000206 /* WatchCommon */,
+			);
+			name = BeenAWhileWatch;
+			packageProductDependencies = (
+				C0FFEE000000000000000804 /* KeepInTouchCore */,
+			);
+			productName = BeenAWhileWatch;
+			productReference = C0FFEE000000000000000104 /* BeenAWhileWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C0FFEE000000000000000604 /* BeenAWhileWatchFace */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0FFEE00000000000000090E /* Build configuration list for PBXNativeTarget "BeenAWhileWatchFace" */;
+			buildPhases = (
+				C0FFEE000000000000000431 /* Sources */,
+				C0FFEE000000000000000432 /* Frameworks */,
+				C0FFEE000000000000000433 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C0FFEE000000000000000202 /* Common */,
+				C0FFEE000000000000000205 /* WatchFace */,
+				C0FFEE000000000000000206 /* WatchCommon */,
+			);
+			name = BeenAWhileWatchFace;
+			packageProductDependencies = (
+				C0FFEE000000000000000805 /* KeepInTouchCore */,
+			);
+			productName = BeenAWhileWatchFace;
+			productReference = C0FFEE000000000000000105 /* BeenAWhileWatchFace.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C0FFEE000000000000000605 /* BeenAWhileUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C0FFEE000000000000000911 /* Build configuration list for PBXNativeTarget "BeenAWhileUITests" */;
+			buildPhases = (
+				C0FFEE000000000000000441 /* Sources */,
+				C0FFEE000000000000000442 /* Frameworks */,
+				C0FFEE000000000000000443 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C0FFEE000000000000000A08 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C0FFEE000000000000000207 /* UITests */,
+			);
+			name = BeenAWhileUITests;
+			productName = BeenAWhileUITests;
+			productReference = C0FFEE000000000000000106 /* BeenAWhileUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
 		};
 /* End PBXNativeTarget section */
 
@@ -91,6 +370,19 @@
 					C0FFEE000000000000000601 = {
 						CreatedOnToolsVersion = 26.2;
 					};
+					C0FFEE000000000000000602 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					C0FFEE000000000000000603 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					C0FFEE000000000000000604 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					C0FFEE000000000000000605 = {
+						CreatedOnToolsVersion = 27.2;
+						TestTargetID = C0FFEE000000000000000601;
+					};
 				};
 			};
 			buildConfigurationList = C0FFEE000000000000000900 /* Build configuration list for PBXProject "KeepInTouch" */;
@@ -99,6 +391,15 @@
 			knownRegions = (
 				en,
 				Base,
+				de,
+				es,
+				fr,
+				it,
+				"pt-BR",
+				ja,
+				ko,
+				"zh-Hans",
+				hi,
 			);
 			mainGroup = C0FFEE000000000000000501;
 			minimizedProjectReferenceProxies = 1;
@@ -111,12 +412,44 @@
 			projectRoot = "";
 			targets = (
 				C0FFEE000000000000000601 /* KeepInTouch */,
+				C0FFEE000000000000000602 /* BeenAWhileWidgets */,
+				C0FFEE000000000000000603 /* BeenAWhileWatch */,
+				C0FFEE000000000000000604 /* BeenAWhileWatchFace */,
+				C0FFEE000000000000000605 /* BeenAWhileUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		C0FFEE000000000000000403 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000413 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000423 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000433 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000443 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -133,7 +466,64 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C0FFEE000000000000000411 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000421 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000431 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C0FFEE000000000000000441 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C0FFEE000000000000000A02 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilters = (
+				ios,
+			);
+			target = C0FFEE000000000000000602 /* BeenAWhileWidgets */;
+			targetProxy = C0FFEE000000000000000A01 /* PBXContainerItemProxy */;
+		};
+		C0FFEE000000000000000A04 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilters = (
+				ios,
+			);
+			target = C0FFEE000000000000000603 /* BeenAWhileWatch */;
+			targetProxy = C0FFEE000000000000000A03 /* PBXContainerItemProxy */;
+		};
+		C0FFEE000000000000000A06 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0FFEE000000000000000604 /* BeenAWhileWatchFace */;
+			targetProxy = C0FFEE000000000000000A05 /* PBXContainerItemProxy */;
+		};
+		C0FFEE000000000000000A08 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C0FFEE000000000000000601 /* KeepInTouch */;
+			targetProxy = C0FFEE000000000000000A07 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		C0FFEE000000000000000901 /* Debug */ = {
@@ -149,9 +539,9 @@
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				ONLY_ACTIVE_ARCH = YES;
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				SDKROOT = auto;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -170,8 +560,8 @@
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
-				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				SDKROOT = auto;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
@@ -207,6 +597,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
@@ -246,6 +637,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
@@ -253,6 +645,210 @@
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C0FFEE000000000000000906 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Been a While";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C0FFEE000000000000000907 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Been a While";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C0FFEE000000000000000909 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Been a While";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(APP_BUNDLE_ID)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		C0FFEE00000000000000090A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Been a While";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKApplication = YES;
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "$(APP_BUNDLE_ID)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		C0FFEE00000000000000090C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Been a While";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).watchkitapp.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Debug;
+		};
+		C0FFEE00000000000000090D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Widgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Widgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Been a While";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).watchkitapp.widgets";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 26.0;
+			};
+			name = Release;
+		};
+		C0FFEE00000000000000090F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = KeepInTouch;
+			};
+			name = Debug;
+		};
+		C0FFEE000000000000000910 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_ID).uitests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = KeepInTouch;
 			};
 			name = Release;
 		};
@@ -277,6 +873,42 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		C0FFEE000000000000000908 /* Build configuration list for PBXNativeTarget "BeenAWhileWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0FFEE000000000000000906 /* Debug */,
+				C0FFEE000000000000000907 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0FFEE00000000000000090B /* Build configuration list for PBXNativeTarget "BeenAWhileWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0FFEE000000000000000909 /* Debug */,
+				C0FFEE00000000000000090A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0FFEE00000000000000090E /* Build configuration list for PBXNativeTarget "BeenAWhileWatchFace" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0FFEE00000000000000090C /* Debug */,
+				C0FFEE00000000000000090D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C0FFEE000000000000000911 /* Build configuration list for PBXNativeTarget "BeenAWhileUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C0FFEE00000000000000090F /* Debug */,
+				C0FFEE000000000000000910 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
@@ -288,6 +920,18 @@
 
 /* Begin XCSwiftPackageProductDependency section */
 		C0FFEE000000000000000802 /* KeepInTouchCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KeepInTouchCore;
+		};
+		C0FFEE000000000000000803 /* KeepInTouchCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KeepInTouchCore;
+		};
+		C0FFEE000000000000000804 /* KeepInTouchCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = KeepInTouchCore;
+		};
+		C0FFEE000000000000000805 /* KeepInTouchCore */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = KeepInTouchCore;
 		};

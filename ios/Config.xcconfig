@@ -1,6 +1,9 @@
 // Defaults that are safe to commit. Put your own values in Local.xcconfig (gitignored);
 // see Local.xcconfig.example.
-PRODUCT_BUNDLE_IDENTIFIER = com.example.keepintouch
+//
+// APP_BUNDLE_ID is the app's bundle ID. The widgets ("<id>.widgets"), the app group the two share
+// ("group.<id>") and the iCloud container ("iCloud.<id>") are all named from it.
+APP_BUNDLE_ID = com.example.keepintouch
 DEVELOPMENT_TEAM =
 
 #include? "Local.xcconfig"

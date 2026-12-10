@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Been a While: design preview</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#F6F5F2}
+body{font-family:-apple-system,system-ui,"SF Pro Display","Helvetica Neue",sans-serif;color:#111;-webkit-font-smoothing:antialiased}
+.scene{position:absolute;inset:0;opacity:0}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.h1{font-size:112px;font-weight:600;letter-spacing:-0.035em;line-height:1.05}
+.h2{font-size:84px;font-weight:600;letter-spacing:-0.03em;line-height:1.08}
+.sub{font-size:38px;line-height:1.35;color:#6E6D69;letter-spacing:-0.01em;margin-top:28px;max-width:900px}
+.step{font-size:24px;color:#9A9892;letter-spacing:0.02em;margin-bottom:22px}
+.left{position:absolute;left:170px;top:0;bottom:0;width:860px;display:flex;flex-direction:column;justify-content:center}
+.foot{position:absolute;left:170px;bottom:64px;font-size:20px;color:#A8A6A0;letter-spacing:0.01em;opacity:0}
+
+.phone{position:absolute;left:1260px;top:100px;width:430px;height:880px;border-radius:64px;background:#fff;border:1px solid rgba(0,0,0,.07);box-shadow:0 50px 100px rgba(20,18,12,.10),0 8px 24px rgba(20,18,12,.05);overflow:hidden;padding:62px 28px 28px}
+.island{position:absolute;top:18px;left:50%;margin-left:-58px;width:116px;height:32px;border-radius:16px;background:#111}
+.nav{display:flex;justify-content:space-between;align-items:center;height:44px;font-size:18px;color:#6E6D69}
+.nav b{font-weight:600;color:#111;font-size:19px}
+.search{position:relative;display:flex;align-items:center;gap:10px;background:#F1F0ED;border-radius:14px;height:48px;padding:0 14px;font-size:18px;color:#9A9892;margin:10px 0 12px}
+.search svg{width:20px;height:20px;flex:none}
+.typed{position:absolute;left:44px;top:0;height:48px;display:flex;align-items:center;color:#111;font-size:18px}
+.chips{display:flex;gap:8px;margin-bottom:8px}
+.chip{font-size:15px;padding:7px 14px;border-radius:999px;background:#F1F0ED;color:#6E6D69}
+.chip.on{background:#111;color:#fff}
+.row{display:flex;align-items:center;gap:14px;height:72px}
+.av{width:46px;height:46px;border-radius:50%;background:#EFEDE8;display:flex;align-items:center;justify-content:center;font-size:15px;color:#8A8882;letter-spacing:0.02em;flex:none}
+.nm{font-size:20px;letter-spacing:-0.01em;line-height:1.2}
+.sm{font-size:15px;color:#8A8882;line-height:1.3}
+.grow{flex:1;min-width:0}
+.ck{position:relative;width:30px;height:30px;border-radius:50%;border:1.5px solid #CFCDC7;flex:none}
+.ck i{position:absolute;inset:-1.5px;border-radius:50%;background:#1F7A5C;display:flex;align-items:center;justify-content:center;opacity:0}
+.ck svg{width:16px;height:16px}
+.tap{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(17,17,17,.14);opacity:0;pointer-events:none}
+.cta{position:absolute;left:28px;right:28px;bottom:30px;height:58px;border-radius:18px;background:#111;color:#fff;font-size:19px;font-weight:600}
+.cta span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0}
+.date{font-size:15px;color:#8A8882;letter-spacing:0.02em;margin-top:6px}
+.title{font-size:44px;font-weight:600;letter-spacing:-0.03em;line-height:1.15;margin-bottom:22px}
+.sec{display:flex;justify-content:space-between;font-size:15px;color:#8A8882;margin-bottom:2px}
+.card{background:#F4F3F0;border-radius:20px;padding:4px 18px;margin-top:16px}
+.cr{display:flex;justify-content:space-between;font-size:18px;padding:14px 0}
+.cr + .cr{border-top:1px solid rgba(0,0,0,.06)}
+.cr span:last-child{color:#8A8882}
+.tabs{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(245,244,241,.92);border:1px solid rgba(0,0,0,.06);font-size:15px;color:#8A8882}
+.tabs span{padding:9px 18px;border-radius:999px}
+.tabs .on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg{display:flex;background:#F1F0ED;border-radius:12px;padding:3px;font-size:16px;margin-bottom:8px}
+.seg span{flex:1;text-align:center;padding:8px 0;border-radius:10px;color:#8A8882}
+.seg .on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.grp{display:flex;justify-content:space-between;align-items:center;height:76px}
+.grp + .grp{border-top:1px solid rgba(0,0,0,.06)}
+.cnt{font-size:18px;color:#8A8882}
+.acts{display:flex;justify-content:space-between;margin:22px 6px 20px}
+.act{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:#8A8882}
+.act div{width:58px;height:58px;border-radius:50%;background:#F1F0ED;display:flex;align-items:center;justify-content:center}
+.act svg{width:26px;height:26px}
+.kv{display:flex;justify-content:space-between;font-size:17px;padding:13px 0;border-top:1px solid rgba(0,0,0,.06)}
+.kv span:first-child{color:#8A8882}
+.layer{position:absolute;inset:0;background:#fff;padding:62px 28px 28px;opacity:0}
+.bubble{align-self:flex-end;max-width:300px;background:#1F7A5C;color:#fff;font-size:19px;line-height:1.35;padding:13px 18px;border-radius:24px;border-bottom-right-radius:8px;opacity:0}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.28);opacity:0}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:330px;background:#fff;border-radius:36px 36px 0 0;padding:20px 28px;transform:translateY(100%)}
+.grab{width:44px;height:5px;border-radius:3px;background:#DAD8D2;margin:0 auto 22px}
+.btn{position:relative;height:56px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:600;margin-top:12px}
+.btn.p{background:#111;color:#fff}
+.btn.s{background:#F1F0ED;color:#111;font-weight:500}
+.done{position:absolute;inset:0;background:#fff;border-radius:36px 36px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+.bigck{width:76px;height:76px;border-radius:50%;background:#E3F1EB;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+.bigck svg{width:38px;height:38px}
+.notif{position:absolute;left:16px;right:16px;top:64px;background:rgba(250,249,247,.98);border:1px solid rgba(0,0,0,.06);border-radius:26px;padding:16px 18px;display:flex;gap:14px;box-shadow:0 18px 40px rgba(20,18,12,.14);opacity:0}
+.appic{width:44px;height:44px;border-radius:12px;background:#111;flex:none}
+
+.surfaces{position:absolute;left:0;right:0;top:470px;display:flex;justify-content:center;align-items:center;gap:56px}
+.sf{opacity:0;display:flex;flex-direction:column;align-items:center;gap:22px;font-size:22px;color:#8A8882}
+.tile{background:#fff;border:1px solid rgba(0,0,0,.07);box-shadow:0 30px 60px rgba(20,18,12,.08);text-align:left}
+.big{font-size:92px;font-weight:600;letter-spacing:-0.04em;line-height:1;color:#111}
+.dots{position:absolute;inset:0}
+.dot{position:absolute;width:92px;height:92px;border-radius:50%;background:#EAE8E2;display:flex;align-items:center;justify-content:center;font-size:26px;color:#8A8882;letter-spacing:0.02em}
+.lines div{font-size:64px;font-weight:600;letter-spacing:-0.03em;line-height:1.3;opacity:0}
+</style>
+</head>
+<body>
+
+<!-- 1 · why -->
+<div class="scene" data-show="0,7.4">
+  <div class="dots">
+    <div class="dot" style="left:210px;top:150px" data-dim="1.6">AR</div>
+    <div class="dot" style="left:520px;top:86px" data-dim="2.5">BC</div>
+    <div class="dot" style="left:1330px;top:110px" data-dim="2.0">DK</div>
+    <div class="dot" style="left:1640px;top:210px" data-dim="3.1">FA</div>
+    <div class="dot" style="left:130px;top:520px" data-dim="2.8">GL</div>
+    <div class="dot" style="left:1700px;top:560px" data-dim="1.9">HS</div>
+    <div class="dot" style="left:300px;top:830px" data-dim="3.4">IC</div>
+    <div class="dot" style="left:700px;top:900px" data-dim="2.2">JM</div>
+    <div class="dot" style="left:1240px;top:880px" data-dim="3.0">KN</div>
+    <div class="dot" style="left:1560px;top:820px" data-dim="2.6">LO</div>
+  </div>
+  <div class="center">
+    <div class="h1" data-appear="0.5,30">It's been a while.</div>
+    <div class="sub" data-appear="2.2,20">Since you spoke to someone you care about.</div>
+  </div>
+</div>
+
+<!-- 2 · why -->
+<div class="scene" data-show="7.4,14.2">
+  <div class="center">
+    <div class="h2" data-appear="7.9,30">Not because you don't care.</div>
+    <div class="sub" data-appear="9.8,20">Life got busy, and nothing reminded you.</div>
+  </div>
+</div>
+
+<!-- 3 · what -->
+<div class="scene" data-show="14.2,20.4">
+  <div class="center">
+    <div class="h1" data-appear="14.7,30">Been a While</div>
+    <div class="sub" data-appear="16.0,20">A calm way to stay in touch with the people who matter.</div>
+  </div>
+</div>
+
+<!-- 4 · pick your people -->
+<div class="scene" data-noshift data-show="20.4,39.6">
+  <div class="left">
+    <div class="step" data-appear="20.9,16">Step 1</div>
+    <div class="h2" data-appear="21.1,26">Pick your people</div>
+    <div style="position:relative">
+      <div class="sub" data-show="21.9,31.1,18">Search your contacts and tick who matters. No scrolling through everyone.</div>
+      <div class="sub" style="position:absolute;left:0;top:0;opacity:0" data-show="31.3,39.7,18">Then say who they are to you: family, close friends, colleagues or other.</div>
+    </div>
+  </div>
+  <div class="phone" data-appear="21.0,40">
+    <div class="island"></div>
+    <div class="nav"><span>Cancel</span><b>Add people</b><span style="width:56px"></span></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#9A9892" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>
+      <span data-hide="27.0">Search 412 contacts</span>
+      <div class="typed"><span data-type="27.0">G</span><span data-type="27.2">r</span><span data-type="27.4">a</span><span data-type="27.6">c</span><span data-type="27.8">e</span></div>
+    </div>
+    <div class="chips"><span class="chip on">Suggested</span><span class="chip">All</span><span class="chip">Family</span><span class="chip">Work</span></div>
+    <div data-appear="21.7,14"><div class="row" data-dim="28.1"><div class="av">AR</div><div class="grow"><div class="nm">Aditi Rao</div><div class="sm">mobile</div></div><div class="ck"><i data-pop="23.0"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tap" data-tap="22.75"></span></div></div></div>
+    <div data-appear="21.8,14"><div class="row" data-dim="28.1"><div class="av">BC</div><div class="grow"><div class="nm">Ben Carter</div><div class="sm">iPhone</div></div><div class="ck"><i data-pop="23.9"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tap" data-tap="23.65"></span></div></div></div>
+    <div data-appear="21.9,14"><div class="row" data-dim="28.1"><div class="av">CM</div><div class="grow"><div class="nm">Chloe Martin</div><div class="sm">work</div></div><div class="ck"></div></div></div>
+    <div data-appear="22.0,14"><div class="row" data-dim="28.1"><div class="av">DK</div><div class="grow"><div class="nm">Daniel Kim</div><div class="sm">mobile</div></div><div class="ck"><i data-pop="24.8"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tap" data-tap="24.55"></span></div></div></div>
+    <div data-appear="22.1,14"><div class="row" data-dim="28.1"><div class="av">FA</div><div class="grow"><div class="nm">Farah Ali</div><div class="sm">home</div></div><div class="ck"><i data-pop="25.7"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tap" data-tap="25.45"></span></div></div></div>
+    <div data-appear="22.2,14"><div class="row"><div class="av">GL</div><div class="grow"><div class="nm">Grace Lee</div><div class="sm">iPhone</div></div><div class="ck"><i data-pop="29.7"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tap" data-tap="29.45"></span></div></div></div>
+    <div class="cta">
+      <span data-show="20.4,23.05">Add people</span>
+      <span data-show="23.0,23.95">Add 1 person</span>
+      <span data-show="23.9,24.85">Add 2 people</span>
+      <span data-show="24.8,25.75">Add 3 people</span>
+      <span data-show="25.7,29.75">Add 4 people</span>
+      <span data-show="29.7,40">Add 5 people</span>
+      <div class="tap" data-tap="30.6"></div>
+    </div>
+    <div class="scrim" data-show="31.0,41"></div>
+    <div class="sheet" style="height:560px" data-slide="31.1">
+      <div class="grab"></div>
+      <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em">Add 5 people as</div>
+      <div class="sm" style="font-size:17px;margin-top:4px;margin-bottom:6px">This sets how often you check in. Change it any time.</div>
+      <div class="grp"><div><div class="nm">Family</div><div class="sm">Every 3 weeks</div></div><div class="ck"></div></div>
+      <div class="grp"><div><div class="nm">Close friends</div><div class="sm">Every 2 months</div></div><div class="ck"><i data-pop="33.75"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span class="tap" data-tap="33.5"></span></div></div>
+      <div class="grp"><div><div class="nm">Colleagues</div><div class="sm">Every 6 months</div></div><div class="ck"></div></div>
+      <div class="grp"><div><div class="nm">Other</div><div class="sm">Once a year</div></div><div class="ck"></div></div>
+      <div class="btn p" style="margin-top:18px;opacity:0" data-appear="33.95,10">Add to Close friends<span class="tap" data-tap="34.65"></span></div>
+      <div class="done" data-appear="35.1,0">
+        <div class="bigck"><svg viewBox="0 0 24 24" fill="none" stroke="#1F7A5C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em">5 people added</div>
+        <div class="sm" style="font-size:18px;margin-top:4px">Close friends · every 2 months</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 5 · groups -->
+<div class="scene" data-show="33.2,42.2">
+  <div class="left">
+    <div class="step" data-appear="33.7,16">Step 2</div>
+    <div class="h2" data-appear="33.9,26">Groups set the pace</div>
+    <div class="sub" data-appear="34.7,18">Decide how often once, for a whole group. Change anyone who needs their own pace.</div>
+  </div>
+  <div class="phone" data-appear="33.8,40">
+    <div class="island"></div>
+    <div class="title" style="margin-top:8px;margin-bottom:6px">People</div>
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#9A9892" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg><span>Search 214 people</span></div>
+    <div class="seg"><span>Everyone</span><span class="on">Groups</span></div>
+    <div class="grp" data-appear="35.0,14"><div><div class="nm">Family</div><div class="sm">Every 3 weeks</div></div><span class="cnt">18</span></div>
+    <div class="grp" data-appear="35.5,14"><div><div class="nm">Close friends</div><div class="sm">Every 2 months</div></div><span class="cnt">29</span></div>
+    <div class="grp" data-appear="36.0,14"><div><div class="nm">Colleagues</div><div class="sm">Every 6 months</div></div><span class="cnt">63</span></div>
+    <div class="grp" data-appear="36.5,14"><div><div class="nm">Other</div><div class="sm">Once a year</div></div><span class="cnt">104</span></div>
+    <div class="grp" data-appear="37.0,14"><div class="nm" style="color:#1F7A5C">New group</div></div>
+    <div class="tabs"><span>Today</span><span class="on">People</span><span>Settings</span></div>
+  </div>
+</div>
+
+<!-- 6 · today -->
+<div class="scene" data-show="42.2,53.2">
+  <div class="left">
+    <div class="step" data-appear="42.7,16">Step 3</div>
+    <div class="h2" data-appear="42.9,26">A short list, each day</div>
+    <div class="sub" data-appear="43.7,18">One gentle reminder. Five people at most. Never a wall of names.</div>
+  </div>
+  <div class="phone" data-appear="42.8,40">
+    <div class="island"></div>
+    <div class="date">Monday 7 December</div>
+    <div class="title">Today</div>
+    <div class="sec" data-appear="46.3,10"><span>Due today</span><span>5</span></div>
+    <div class="row" data-appear="46.5,14"><div class="av">AR</div><div class="grow"><div class="nm">Aditi Rao</div><div class="sm">Last spoke 9 weeks ago</div></div></div>
+    <div class="row" data-appear="46.8,14"><div class="av">BC</div><div class="grow"><div class="nm">Ben Carter</div><div class="sm">Birthday today</div></div></div>
+    <div class="row" data-appear="47.1,14"><div class="av">DK</div><div class="grow"><div class="nm">Daniel Kim</div><div class="sm">Last spoke 7 months ago</div></div></div>
+    <div class="row" data-appear="47.4,14"><div class="av">FA</div><div class="grow"><div class="nm">Farah Ali</div><div class="sm">Last spoke 4 weeks ago</div></div></div>
+    <div class="row" data-appear="47.7,14"><div class="av">GL</div><div class="grow"><div class="nm">Grace Lee</div><div class="sm">Not spoken yet</div></div></div>
+    <div class="card" data-appear="48.6,14"><div class="cr"><span>Tomorrow</span><span>4</span></div><div class="cr"><span>This week</span><span>18</span></div></div>
+    <div class="tabs"><span class="on">Today</span><span>People</span><span>Settings</span></div>
+    <div class="layer" data-show="42.2,46.5" style="display:flex;flex-direction:column;align-items:center">
+      <div class="island"></div>
+      <div style="font-size:20px;color:#8A8882;margin-top:44px">Monday 7 December</div>
+      <div style="font-size:108px;font-weight:300;letter-spacing:-0.04em;line-height:1.1">9:00</div>
+      <div class="notif" style="position:static;margin-top:44px;width:100%" data-appear="43.6,-30">
+        <div class="appic"></div>
+        <div><div style="font-size:18px;font-weight:600">5 people today</div><div style="font-size:17px;color:#6E6D69;line-height:1.3">Aditi, Ben, Daniel and 2 more</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 7 · reach out -->
+<div class="scene" data-show="53.2,66.4">
+  <div class="left">
+    <div class="step" data-appear="53.7,16">Step 4</div>
+    <div class="h2" data-appear="53.9,26">Reach out in one tap</div>
+    <div class="sub" data-appear="54.7,18">See what you talked about last time, say hello, and log it in one more tap.</div>
+  </div>
+  <div class="phone" data-appear="53.8,40">
+    <div class="island"></div>
+    <div class="nav"><span>&#8249; Today</span><span></span></div>
+    <div style="display:flex;flex-direction:column;align-items:center;margin-top:4px">
+      <div class="av" style="width:92px;height:92px;font-size:28px">AR</div>
+      <div style="font-size:30px;font-weight:600;letter-spacing:-0.02em;margin-top:12px">Aditi Rao</div>
+      <div class="sm" style="font-size:16px">Every 2 months · due today</div>
+    </div>
+    <div class="acts">
+      <div class="act"><div><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M4 5.5h16v11H10l-4.5 3.5V16.5H4z"/></svg></div>Message<span class="tap" style="top:29px" data-tap="56.2"></span></div>
+      <div class="act"><div><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 0 0-7.4 12.7L3.5 20.5l4.4-1.1A8.5 8.5 0 1 0 12 3.5z"/></svg></div>WhatsApp</div>
+      <div class="act"><div><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>Call</div>
+      <div class="act"><div><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/></svg></div>Email</div>
+    </div>
+    <div class="card" style="margin-top:0;padding:14px 18px"><div class="sm">Last time · 12 Oct, call</div><div style="font-size:18px;line-height:1.4;margin-top:2px">New job at the studio, moving in spring.</div></div>
+    <div style="margin-top:14px">
+      <div class="kv"><span>Birthday</span><span>14 March</span></div>
+      <div class="kv"><span>Group</span><span>College</span></div>
+    </div>
+
+    <div class="layer" data-show="56.8,59.5">
+      <div class="island"></div>
+      <div class="nav" style="justify-content:center"><b>Aditi Rao</b></div>
+      <div style="display:flex;flex-direction:column;height:560px;justify-content:flex-end">
+        <div class="bubble" data-appear="57.5,16">Hey! It's been a while. How's the new job going?</div>
+        <div class="sm" style="align-self:flex-end;margin-top:8px;opacity:0" data-appear="58.4,0">Delivered</div>
+      </div>
+    </div>
+
+    <div class="scrim" data-show="59.6,67"></div>
+    <div class="sheet" data-slide="59.7">
+      <div class="grab"></div>
+      <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em">Did you reach Aditi?</div>
+      <div class="sm" style="font-size:17px;margin-top:4px">The next check-in will be set from today.</div>
+      <div class="btn p" style="margin-top:22px">Yes, checked in<span class="tap" data-tap="61.4"></span></div>
+      <div class="btn s">Not yet</div>
+      <div class="done" data-appear="61.9,0">
+        <div class="bigck"><svg viewBox="0 0 24 24" fill="none" stroke="#1F7A5C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <div style="font-size:26px;font-weight:600;letter-spacing:-0.02em">Logged</div>
+        <div class="sm" style="font-size:18px;margin-top:4px">Next around 7 February</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 8 · everywhere -->
+<div class="scene" data-show="66.4,75.4">
+  <div class="center" style="justify-content:flex-start;padding-top:150px">
+    <div class="h2" data-appear="66.9,26">Wherever you are</div>
+    <div class="sub" style="max-width:1300px" data-appear="67.6,18">On your Home Screen, your wrist, your Mac, or by asking Siri.</div>
+  </div>
+  <div class="surfaces">
+    <div class="sf" data-appear="68.2,30">
+      <div class="tile" style="width:290px;height:290px;border-radius:56px;padding:30px;display:flex;flex-direction:column;justify-content:space-between">
+        <div style="font-size:22px;color:#8A8882">Today</div>
+        <div><div class="big">5</div><div style="font-size:21px;color:#8A8882;margin-top:8px">Aditi, Ben and 3 more</div></div>
+      </div>Home Screen
+    </div>
+    <div class="sf" data-appear="68.7,30">
+      <div class="tile" style="width:240px;height:290px;border-radius:70px;padding:30px 24px">
+        <div style="display:flex;justify-content:space-between;font-size:20px;color:#8A8882;margin-bottom:12px"><span>Today</span><span>5</span></div>
+        <div style="background:#F4F3F0;border-radius:18px;padding:10px 14px;margin-bottom:8px"><div style="font-size:21px;color:#111">Aditi Rao</div><div style="font-size:16px">9 weeks ago</div></div>
+        <div style="background:#F4F3F0;border-radius:18px;padding:10px 14px"><div style="font-size:21px;color:#111">Ben Carter</div><div style="font-size:16px">Birthday today</div></div>
+      </div>Apple Watch
+    </div>
+    <div class="sf" data-appear="69.2,30">
+      <div class="tile" style="width:400px;height:290px;border-radius:28px;padding:26px 28px">
+        <div style="font-size:23px;font-weight:600;color:#111;margin-bottom:10px">5 due today</div>
+        <div class="kv" style="font-size:21px"><span style="color:#111">Aditi Rao</span><span style="color:#8A8882">Message</span></div>
+        <div class="kv" style="font-size:21px"><span style="color:#111">Ben Carter</span><span style="color:#8A8882">Message</span></div>
+        <div class="kv" style="font-size:21px"><span style="color:#111">Daniel Kim</span><span style="color:#8A8882">Message</span></div>
+      </div>Mac menu bar
+    </div>
+    <div class="sf" data-appear="69.7,30">
+      <div class="tile" style="width:400px;height:290px;border-radius:28px;padding:30px 28px;display:flex;flex-direction:column;justify-content:center">
+        <div style="font-size:21px;color:#8A8882;line-height:1.35">"Been a While, I spoke to Aditi"</div>
+        <div style="font-size:27px;font-weight:600;color:#111;margin-top:18px;letter-spacing:-0.02em;line-height:1.25">Logged a check-in with Aditi Rao.</div>
+        <div style="font-size:21px;color:#8A8882;margin-top:6px">Next around 7 February.</div>
+      </div>Siri
+    </div>
+  </div>
+</div>
+
+<!-- 9 · private -->
+<div class="scene" data-show="75.4,82.6">
+  <div class="center">
+    <div class="step" data-appear="75.9,16" style="font-size:28px">Private by design</div>
+    <div class="lines">
+      <div data-appear="76.3,24">No account.</div>
+      <div data-appear="77.2,24">No tracking.</div>
+      <div data-appear="78.1,24">Nothing leaves your iCloud.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 10 · close -->
+<div class="scene" data-show="82.6,90.4">
+  <div class="center">
+    <div class="h1" data-appear="83.1,30">Been a While</div>
+    <div class="sub" data-appear="84.2,20">Stay close, a few people at a time.</div>
+    <div style="font-size:24px;color:#A8A6A0;margin-top:70px;opacity:0" data-appear="85.6,12">In design now · iPhone, iPad, Mac and Apple Watch</div>
+  </div>
+</div>
+
+<div class="foot" data-show="20.8,75.2">Design preview · names are placeholders</div>
+
+<script>
+const A = [];
+const EASE = 'cubic-bezier(.2,.75,.2,1)';
+function anim(el, kf, start, dur, easing) {
+  const a = el.animate(kf, { delay: start * 1000, duration: Math.max(dur, 0.001) * 1000, fill: 'both', easing: easing || EASE });
+  a.pause(); A.push(a);
+}
+const nums = s => s.split(',').map(Number);
+// Step 1 was lengthened by SHIFT seconds; everything after it moves later.
+const SHIFT_AT = 33.2, SHIFT = 6.4;
+const T = (el, t) => (el.closest('[data-noshift]') || t < SHIFT_AT) ? t : t + SHIFT;
+document.querySelectorAll('[data-show]').forEach(el => {
+  let [a, b, rise = 0] = nums(el.dataset.show);
+  a = T(el, a); b = T(el, b);
+  const total = b - a, f = Math.min(0.55, total / 4) / total;
+  anim(el, [
+    { opacity: 0, transform: `translateY(${rise}px)`, offset: 0, easing: EASE },
+    { opacity: 1, transform: 'translateY(0px)', offset: f },
+    { opacity: 1, transform: 'translateY(0px)', offset: 1 - f, easing: 'cubic-bezier(.5,0,.9,.4)' },
+    { opacity: 0, transform: `translateY(${rise ? rise : 0}px)`, offset: 1 }
+  ], a, total, 'linear');
+});
+document.querySelectorAll('[data-appear]').forEach(el => {
+  let [t, rise = 16] = nums(el.dataset.appear);
+  t = T(el, t);
+  anim(el, [{ opacity: 0, transform: `translateY(${rise}px)` }, { opacity: 1, transform: 'translateY(0px)' }], t, 0.8);
+});
+document.querySelectorAll('[data-pop]').forEach(el => {
+  anim(el, [{ opacity: 0, transform: 'scale(.5)' }, { opacity: 1, transform: 'scale(1)' }], T(el, Number(el.dataset.pop)), 0.28, 'cubic-bezier(.3,1.5,.5,1)');
+});
+document.querySelectorAll('[data-tap]').forEach(el => {
+  anim(el, [{ opacity: 0, transform: 'scale(.35)', offset: 0 }, { opacity: 1, transform: 'scale(.8)', offset: .35 }, { opacity: 0, transform: 'scale(1.15)', offset: 1 }], T(el, Number(el.dataset.tap)), 0.6, 'linear');
+});
+document.querySelectorAll('[data-dim]').forEach(el => {
+  let [t, to = 0.16] = nums(el.dataset.dim);
+  t = T(el, t);
+  anim(el, [{ opacity: 1 }, { opacity: to }], t, el.classList.contains('dot') ? 1.8 : 0.4, 'ease-out');
+});
+document.querySelectorAll('[data-hide]').forEach(el => anim(el, [{ opacity: 1 }, { opacity: 0 }], T(el, Number(el.dataset.hide)), 0.05, 'linear'));
+document.querySelectorAll('[data-type]').forEach(el => anim(el, [{ opacity: 0 }, { opacity: 1 }], T(el, Number(el.dataset.type)), 0.04, 'linear'));
+document.querySelectorAll('[data-slide]').forEach(el => anim(el, [{ transform: 'translateY(100%)' }, { transform: 'translateY(0%)' }], T(el, Number(el.dataset.slide)), 0.6));
+window.DURATION = 96.8;
+window.seek = t => { A.forEach(a => { a.currentTime = t * 1000; }); };
+const q = new URLSearchParams(location.search).get('t');
+if (q !== null) window.seek(Number(q));
+else { const t0 = performance.now(); (function tick() { const t = ((performance.now() - t0) / 1000) % window.DURATION; window.seek(t); requestAnimationFrame(tick); })(); }
+</script>
+</body>
+</html>

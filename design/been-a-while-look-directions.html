@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Been a While · look directions</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1800px; background: #F2F2F4; color: #111; font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; padding: 56px 56px 48px; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 36px; }
+  .top h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.8px; }
+  .top p { font-size: 20px; color: #6b6b70; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .col { background: #fff; border-radius: 36px; padding: 32px 28px 30px; position: relative; }
+  .col.rec { outline: 3px solid #111; }
+  .badge { position: absolute; top: -15px; left: 28px; background: #111; color: #fff; font-size: 15px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+  .head { display: flex; gap: 20px; align-items: center; margin-bottom: 22px; }
+  .icon { width: 116px; height: 116px; border-radius: 27px; flex: none; box-shadow: 0 10px 24px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; }
+  .head h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.5px; }
+  .head p { font-size: 17px; color: #6b6b70; line-height: 1.35; margin-top: 4px; }
+  .sw { display: flex; gap: 10px; margin-bottom: 24px; }
+  .sw div { flex: 1; }
+  .sw i { display: block; height: 44px; border-radius: 12px; border: 1px solid rgba(0,0,0,.08); }
+  .sw span { display: block; font-size: 12px; color: #6b6b70; margin-top: 6px; }
+  .phones { display: flex; gap: 16px; justify-content: center; }
+  .phone { width: 393px; height: 760px; zoom: 0.58; border-radius: 56px; border: 9px solid #17171a; background: var(--bg); color: var(--text); position: relative; overflow: hidden; flex: none; }
+  .island { position: absolute; top: 12px; left: 50%; width: 120px; height: 34px; margin-left: -60px; border-radius: 20px; background: #000; }
+  .status { height: 58px; padding: 20px 30px 0; display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; }
+  .lt { font-size: 34px; font-weight: 700; letter-spacing: -0.6px; padding: 14px 22px 0; }
+  .sub { font-size: 17px; color: var(--sec); padding: 4px 22px 18px; }
+  .card { margin: 0 16px 10px; background: var(--card); border-radius: 26px; padding: 16px; display: flex; gap: 14px; align-items: center; }
+  .nm { font-size: 17px; font-weight: 600; letter-spacing: -0.2px; }
+  .tm { font-size: 15px; color: var(--sec); margin-top: 2px; }
+  .ls { font-size: 13px; color: var(--mut); margin-top: 3px; }
+  .sec { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; padding: 18px 22px 10px; }
+  .rows { margin: 0 16px; background: var(--card); border-radius: 26px; padding: 4px 18px; }
+  .row { display: flex; justify-content: space-between; font-size: 17px; padding: 14px 0; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row b { font-weight: 400; color: var(--sec); }
+  .tab { position: absolute; left: 26px; right: 26px; bottom: 22px; height: 64px; border-radius: 32px; background: var(--glass); border: 1px solid var(--glassline); box-shadow: 0 8px 24px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: space-around; padding: 0 10px; }
+  .tb { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--sec); width: 96px; padding: 7px 0; border-radius: 26px; }
+  .tb.on { color: var(--accent); background: var(--pill); }
+  .tb svg { width: 24px; height: 24px; }
+  .mode { text-align: center; font-size: 14px; color: #6b6b70; margin-top: 10px; }
+  .rules { margin-top: 28px; background: #fff; border-radius: 36px; padding: 28px 32px; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
+  .rules h3 { font-size: 15px; font-weight: 600; color: #6b6b70; margin-bottom: 12px; }
+  .ty div { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid #ececef; padding: 7px 0; }
+  .ty em { font-style: normal; font-size: 14px; color: #6b6b70; }
+  .rules li { font-size: 17px; line-height: 1.5; list-style: none; padding: 4px 0; }
+  .foot { margin-top: 18px; font-size: 14px; color: #8a8a90; text-align: center; }
+</style>
+</head>
+<body>
+<div class="top"><h1>Been a While · the look</h1><p>Three directions, each shown in light and dark. Same layout, type and spacing in all three.</p></div>
+<div class="cols" id="cols"></div>
+<div class="rules">
+  <div class="ty">
+    <h3>Type · San Francisco throughout</h3>
+    <div><span style="font-size:34px;font-weight:700;letter-spacing:-.6px">Today</span><em>Large Title · 34 bold</em></div>
+    <div><span style="font-size:20px;font-weight:700">Coming up</span><em>Title 3 · 20 bold</em></div>
+    <div><span style="font-size:17px;font-weight:600">Aditi Rao</span><em>Headline · 17 semibold</em></div>
+    <div><span style="font-size:15px;color:#6b6b70">5 months since you spoke</span><em>Subheadline · 15</em></div>
+    <div><span style="font-size:13px;color:#8a8a90">Last time: her new job</span><em>Footnote · 13</em></div>
+  </div>
+  <div>
+    <h3>Spacing</h3>
+    <ul>
+      <li>22 pt side margins for titles</li>
+      <li>16 pt inside and around cards</li>
+      <li>26 pt card corners, no divider lines between cards</li>
+      <li>52 pt warmth ring, 44 pt minimum for anything you tap</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Rules that hold in every direction</h3>
+    <ul>
+      <li>One accent colour, used only for the ring and things you can tap</li>
+      <li>Text is never coloured, and meets 4.5:1 contrast</li>
+      <li>The ring always has words beside it</li>
+      <li>All sizes grow with the text size setting</li>
+    </ul>
+  </div>
+</div>
+<p class="foot">Design preview · names are placeholders · icons are flat sketches of the idea, not final artwork</p>
+<script>
+const R = 22, C = 2 * Math.PI * R;
+const ring = (frac, initials) => `<svg width="52" height="52" viewBox="0 0 52 52" style="flex:none"><circle cx="26" cy="26" r="${R}" fill="none" stroke="var(--track)" stroke-width="5"/><circle cx="26" cy="26" r="${R}" fill="none" stroke="var(--ring)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C * frac).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 26 26)"/><text x="26" y="31" text-anchor="middle" font-size="15" font-weight="600" fill="var(--sec)">${initials}</text></svg>`;
+const tabIcons = {
+  today: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
+  people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.3"/><path d="M2.8 19.5c.6-3.4 3-5.2 6.2-5.2s5.6 1.8 6.2 5.2"/><circle cx="17.3" cy="9.3" r="2.5"/><path d="M17.6 14.4c2 .3 3.3 1.7 3.8 4"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>'
+};
+const phone = (vars, dark) => `<div><div class="phone" style="${vars}">
+  <div class="island"></div>
+  <div class="status"><span>9:41</span><span></span></div>
+  <div class="lt">Today</div>
+  <div class="sub">Three people. It's been a while.</div>
+  <div class="card">${ring(0.1, 'AR')}<div><div class="nm">Aditi Rao</div><div class="tm">5 months since you spoke</div><div class="ls">Last time: her new job at the hospital</div></div></div>
+  <div class="card">${ring(0.3, 'BC')}<div><div class="nm">Ben Carter</div><div class="tm">8 weeks since you spoke</div><div class="ls">Last time: moving to Leeds</div></div></div>
+  <div class="card">${ring(0.45, 'DS')}<div><div class="nm">Dev Shah</div><div class="tm">Birthday on Friday</div><div class="ls">3 weeks since you spoke</div></div></div>
+  <div class="sec">Coming up</div>
+  <div class="rows"><div class="row"><span>This week</span><b>6</b></div><div class="row"><span>Later this month</span><b>14</b></div></div>
+  <div class="tab">
+    <div class="tb on">${tabIcons.today}Today</div>
+    <div class="tb">${tabIcons.people}People</div>
+    <div class="tb">${tabIcons.settings}Settings</div>
+  </div>
+</div><div class="mode">${dark ? 'Dark' : 'Light'}</div></div>`;
+const v = o => Object.entries(o).map(([k, x]) => `--${k}:${x}`).join(';');
+const themes = [
+  { key: 'A', name: 'Ember', mood: 'Warm and human. The ring is a glow that fades and returns.', rec: true,
+    icon: 'background:linear-gradient(160deg,#FF9B5E,#E2471A)',
+    glyph: '<svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="24" fill="none" stroke="#FFF6EC" stroke-width="9" stroke-linecap="round" stroke-dasharray="118 151" transform="rotate(-60 36 36)"/></svg>',
+    sw: [['#E8541B', 'Ring'], ['#C2410C', 'Accent'], ['#FAF6F1', 'Paper'], ['#1C1917', 'Ink'], ['#14110F', 'Night']],
+    light: { bg: '#FAF6F1', card: '#FFFFFF', text: '#1C1917', sec: '#6B635A', mut: '#776E64', line: '#F0E9E0', ring: '#E8541B', track: '#F1E7DC', accent: '#C2410C', pill: 'rgba(232,84,27,.10)', glass: 'rgba(255,255,255,.72)', glassline: 'rgba(255,255,255,.9)' },
+    dark: { bg: '#14110F', card: '#221D19', text: '#F7F1EA', sec: '#B0A69B', mut: '#8E857B', line: '#2E2722', ring: '#FF7A3D', track: '#3A312A', accent: '#FF8A50', pill: 'rgba(255,122,61,.16)', glass: 'rgba(52,45,40,.78)', glassline: 'rgba(255,255,255,.10)' } },
+  { key: 'B', name: 'Dusk', mood: 'Quiet evening. A lit window in a dark street.',
+    icon: 'background:linear-gradient(160deg,#343A8C,#10123A)',
+    glyph: '<svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="24" fill="none" stroke="#FFB84D" stroke-width="9" stroke-linecap="round" stroke-dasharray="118 151" transform="rotate(-60 36 36)"/></svg>',
+    sw: [['#C97A0A', 'Ring'], ['#3D3FA8', 'Accent'], ['#F5F5FA', 'Mist'], ['#15172B', 'Ink'], ['#0E1020', 'Night']],
+    light: { bg: '#F5F5FA', card: '#FFFFFF', text: '#15172B', sec: '#5F6380', mut: '#6B6F8A', line: '#ECECF4', ring: '#C97A0A', track: '#E9E9F2', accent: '#3D3FA8', pill: 'rgba(61,63,168,.10)', glass: 'rgba(255,255,255,.72)', glassline: 'rgba(255,255,255,.9)' },
+    dark: { bg: '#0E1020', card: '#1A1D33', text: '#F1F2FA', sec: '#A3A7C2', mut: '#8387A3', line: '#262A45', ring: '#FFB84D', track: '#2C3050', accent: '#A9ACFF', pill: 'rgba(169,172,255,.16)', glass: 'rgba(38,42,70,.78)', glassline: 'rgba(255,255,255,.10)' } },
+  { key: 'C', name: 'Sage', mood: 'Calm and steady. Tending something that grows.',
+    icon: 'background:linear-gradient(160deg,#86C3A2,#2A6449)',
+    glyph: '<svg width="76" height="72" viewBox="0 0 76 72"><circle cx="28" cy="36" r="19" fill="none" stroke="#F4FBF6" stroke-width="8"/><circle cx="48" cy="36" r="19" fill="none" stroke="#F4FBF6" stroke-width="8" opacity=".75"/></svg>',
+    sw: [['#3B8A65', 'Ring'], ['#2A6449', 'Accent'], ['#F4F6F1', 'Linen'], ['#17201A', 'Ink'], ['#0F1512', 'Night']],
+    light: { bg: '#F4F6F1', card: '#FFFFFF', text: '#17201A', sec: '#5C6B60', mut: '#66736A', line: '#EAEEE7', ring: '#3B8A65', track: '#E3EAE2', accent: '#2A6449', pill: 'rgba(59,138,101,.12)', glass: 'rgba(255,255,255,.72)', glassline: 'rgba(255,255,255,.9)' },
+    dark: { bg: '#0F1512', card: '#19221D', text: '#EEF5F0', sec: '#A2B0A6', mut: '#819086', line: '#243029', ring: '#5FC295', track: '#2A382F', accent: '#74D3A6', pill: 'rgba(95,194,149,.16)', glass: 'rgba(36,48,41,.78)', glassline: 'rgba(255,255,255,.10)' } }
+];
+document.getElementById('cols').innerHTML = themes.map(t => `<div class="col${t.rec ? ' rec' : ''}">
+  ${t.rec ? '<div class="badge">Recommended</div>' : ''}
+  <div class="head"><div class="icon" style="${t.icon}">${t.glyph}</div><div><h2>${t.key} · ${t.name}</h2><p>${t.mood}</p></div></div>
+  <div class="sw">${t.sw.map(([c, n]) => `<div><i style="background:${c}"></i><span>${n}</span></div>`).join('')}</div>
+  <div class="phones">${phone(v(t.light), false)}${phone(v(t.dark), true)}</div>
+</div>`).join('');
+</script>
+</body>
+</html>

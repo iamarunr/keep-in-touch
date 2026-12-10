@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Been a While · Ember screens (after review)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1800px; background: #F2F0EE; color: #1C1917; font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; padding: 56px 56px 44px; }
+  .top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 34px; }
+  .top h1 { font-size: 40px; font-weight: 700; letter-spacing: -0.8px; }
+  .top p { font-size: 20px; color: #6B635A; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px 0; justify-items: center; }
+  .cap { text-align: center; font-size: 17px; font-weight: 600; margin-top: 14px; }
+  .cap small { display: block; font-size: 14px; font-weight: 400; color: #6B635A; margin-top: 2px; }
+  .foot { margin-top: 30px; font-size: 14px; color: #77706a; text-align: center; }
+
+  .th { --bg:#FAF6F1; --card:#FFFFFF; --text:#1C1917; --sec:#6B635A; --mut:#6F665D; --line:#EEE6DC; --ring:#D9480F; --track:#E6D8CA; --edge:#8A8076; --accent:#B5390A; --pill:rgba(217,72,15,.11); --glass:rgba(255,255,255,.78); --glassline:rgba(255,255,255,.95); --btn:#B5390A; --onbtn:#FFFFFF; --field:#EFE7DD; --btn2:#F1E7DC; color: var(--text); }
+  .dk { --bg:#14110F; --card:#221D19; --text:#F7F1EA; --sec:#B0A69B; --mut:#998F85; --line:#2E2722; --ring:#FF7A3D; --track:#54483E; --edge:#80766C; --accent:#FF8A50; --pill:rgba(255,122,61,.18); --glass:rgba(52,45,40,.84); --glassline:rgba(255,255,255,.10); --btn:#FF7A3D; --onbtn:#1C120C; --field:#2A2420; --btn2:#2E2722; }
+
+  .phone { width: 413px; height: 872px; zoom: 0.9; border-radius: 60px; border: 10px solid #17171a; background: var(--bg); position: relative; overflow: hidden; }
+  .island { position: absolute; top: 11px; left: 50%; width: 122px; height: 35px; margin-left: -61px; border-radius: 20px; background: #000; z-index: 9; }
+  .status { height: 56px; padding: 19px 32px 0; font-size: 16px; font-weight: 600; }
+  .nav { display: flex; justify-content: space-between; align-items: center; padding: 4px 16px 0; height: 48px; font-size: 17px; }
+  .nav b { font-weight: 600; }
+  .gb { width: 44px; height: 44px; border-radius: 50%; background: var(--glass); border: 1px solid var(--glassline); box-shadow: 0 3px 10px rgba(0,0,0,.08); display: flex; align-items: center; justify-content: center; color: var(--text); flex: none; }
+  .gb svg { width: 20px; height: 20px; }
+  .lt { font-size: 34px; font-weight: 700; letter-spacing: -0.6px; padding: 10px 22px 0; }
+  .sub { font-size: 17px; color: var(--sec); padding: 4px 22px 18px; }
+  .card { margin: 0 16px 10px; background: var(--card); border-radius: 26px; padding: 16px; display: flex; gap: 14px; align-items: center; }
+  .nm { font-size: 17px; font-weight: 600; letter-spacing: -0.2px; }
+  .tm { font-size: 15px; color: var(--sec); margin-top: 2px; }
+  .ls { font-size: 13px; color: var(--mut); margin-top: 3px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; color: var(--sec); background: var(--btn2); padding: 3px 9px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; }
+  .go { margin-left: auto; width: 44px; height: 44px; border-radius: 50%; background: var(--btn2); color: var(--accent); display: flex; align-items: center; justify-content: center; flex: none; }
+  .go svg { width: 21px; height: 21px; }
+  .sec { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; padding: 18px 22px 10px; }
+  .rows { margin: 0 16px 10px; background: var(--card); border-radius: 26px; padding: 2px 18px; }
+  .row { display: flex; justify-content: space-between; align-items: center; font-size: 17px; padding: 14px 0; min-height: 50px; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row em { font-style: normal; color: var(--sec); display: flex; align-items: center; gap: 6px; }
+  .row em svg, .chev { width: 14px; height: 14px; color: var(--edge); }
+  .tab { position: absolute; left: 30px; right: 30px; bottom: 24px; height: 64px; border-radius: 32px; background: var(--glass); border: 1px solid var(--glassline); box-shadow: 0 8px 24px rgba(0,0,0,.12); display: flex; align-items: center; justify-content: space-around; padding: 0 10px; z-index: 4; }
+  .tb { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--sec); width: 100px; padding: 7px 0; border-radius: 26px; }
+  .tb.on { color: var(--accent); background: var(--pill); font-weight: 700; }
+  .tb svg { width: 24px; height: 24px; }
+  .btn { background: var(--btn); color: var(--onbtn); font-size: 17px; font-weight: 600; text-align: center; padding: 16px; border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .btn svg { width: 20px; height: 20px; }
+  .btn.s { background: var(--btn2); color: var(--text); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 20px 34px; background: linear-gradient(to top, var(--bg) 72%, transparent); z-index: 3; }
+  .fn { font-size: 13px; color: var(--mut); text-align: center; line-height: 1.4; }
+  .field { margin: 8px 16px 14px; background: var(--field); border-radius: 999px; height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 16px; color: var(--mut); font-size: 17px; }
+  .field svg { width: 19px; height: 19px; }
+  .lab { font-size: 13px; font-weight: 600; color: var(--mut); padding: 0 24px 8px; }
+  .pick { display: flex; align-items: center; gap: 12px; padding: 10px 0; min-height: 60px; }
+  .pick + .pick { border-top: 1px solid var(--line); }
+  .av { width: 40px; height: 40px; border-radius: 50%; background: var(--btn2); color: var(--sec); font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
+  .tick { margin-left: auto; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--edge); flex: none; display: flex; align-items: center; justify-content: center; }
+  .tick.on { background: var(--btn); border-color: var(--btn); color: var(--onbtn); }
+  .tick svg { width: 14px; height: 14px; }
+  .scrim { position: absolute; inset: 0; background: rgba(20,14,10,.38); z-index: 5; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bg); border-radius: 38px 38px 0 0; padding: 10px 20px 34px; z-index: 6; }
+  .sheet .rows, .sheet .card { margin-left: 0; margin-right: 0; }
+  .grab { width: 38px; height: 5px; border-radius: 3px; background: var(--edge); opacity: .5; margin: 0 auto 10px; }
+  .x { position: absolute; top: 18px; right: 18px; }
+  .st { font-size: 24px; font-weight: 700; letter-spacing: -0.4px; padding-right: 50px; }
+  .ss { font-size: 15px; color: var(--sec); margin: 4px 0 16px; line-height: 1.35; }
+  .acts { display: flex; gap: 10px; margin: 10px 16px; }
+  .act { flex: 1; background: var(--card); border-radius: 20px; padding: 10px 0 9px; text-align: center; font-size: 13px; font-weight: 600; color: var(--text); }
+  .act svg { width: 22px; height: 22px; color: var(--accent); display: block; margin: 0 auto 3px; }
+  .center { text-align: center; }
+  .stat { margin: 0 16px 10px; background: var(--card); border-radius: 26px; padding: 18px 20px; }
+  .stat b { display: block; font-size: 44px; font-weight: 700; letter-spacing: -1px; line-height: 1; }
+  .stat span { font-size: 15px; color: var(--sec); }
+  .note { background: var(--card); border-radius: 20px; padding: 14px 16px; font-size: 17px; color: var(--mut); margin-bottom: 14px; min-height: 64px; }
+  .seg { margin: 0 16px 14px; background: var(--field); border-radius: 999px; padding: 3px; display: flex; font-size: 15px; font-weight: 600; text-align: center; }
+  .seg div { flex: 1; padding: 8px 0; border-radius: 999px; color: var(--sec); }
+  .seg .on { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.10); }
+  .tg { width: 51px; height: 31px; border-radius: 16px; background: var(--btn); position: relative; flex: none; }
+  .tg::after { content: ''; position: absolute; right: 2px; top: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; }
+  .num { width: 30px; height: 30px; border-radius: 50%; background: var(--btn2); color: var(--sec); font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; flex: none; }
+  .appicon { background: linear-gradient(160deg,#FF9B5E,#E2471A); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 24px rgba(160,60,10,.22), inset 0 1px 0 rgba(255,255,255,.35); }
+
+  .wrow { display: flex; gap: 36px; align-items: flex-start; justify-content: center; margin-top: 44px; flex-wrap: wrap; }
+  .watch { width: 216px; height: 264px; border-radius: 58px; border: 10px solid #17171a; background: #000; padding: 16px 12px; color: #F7F1EA; }
+  .wt { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; margin-bottom: 8px; padding: 0 6px; }
+  .wr { background: #221D19; border-radius: 18px; padding: 8px 10px; display: flex; gap: 8px; align-items: center; margin-bottom: 6px; font-size: 14px; font-weight: 600; min-height: 46px; }
+  .wr small { display: block; font-size: 12px; font-weight: 400; color: #B0A69B; }
+  .wb { border-radius: 22px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; margin-top: 8px; }
+  .panel { width: 380px; border-radius: 26px; background: rgba(255,255,255,.96); border: 1px solid rgba(0,0,0,.08); box-shadow: 0 18px 50px rgba(0,0,0,.18); padding: 16px; }
+  .menubar { width: 380px; height: 30px; background: rgba(40,34,30,.9); border-radius: 10px 10px 0 0; margin-bottom: 8px; display: flex; align-items: center; justify-content: flex-end; gap: 14px; padding: 0 14px; color: #fff; font-size: 13px; font-weight: 600; }
+  .mi { display: flex; gap: 10px; align-items: center; padding: 8px 4px; }
+  .mi + .mi { border-top: 1px solid var(--line); }
+  .ok { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--edge); flex: none; }
+  .ml { font-size: 14px; padding: 7px 4px; }
+  .icons { display: flex; gap: 22px; }
+  .icons div { text-align: center; font-size: 14px; color: #6B635A; }
+  .icons i { display: flex; width: 112px; height: 112px; border-radius: 26px; margin-bottom: 8px; align-items: center; justify-content: center; }
+  .win { width: 1280px; height: 660px; border-radius: 24px; background: var(--bg); box-shadow: 0 24px 60px rgba(0,0,0,.16); border: 1px solid rgba(0,0,0,.08); display: grid; grid-template-columns: 240px 340px minmax(0, 1fr); overflow: hidden; margin: 44px auto 0; }
+  .side { background: rgba(255,255,255,.6); border-right: 1px solid var(--line); padding: 56px 12px 14px; position: relative; display: flex; flex-direction: column; }
+  .dots { position: absolute; top: 18px; left: 18px; display: flex; gap: 8px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: #DCCFC2; }
+  .si { display: flex; justify-content: space-between; align-items: center; font-size: 15px; padding: 0 12px; height: 44px; border-radius: 12px; }
+  .si.on { background: var(--btn); color: var(--onbtn); font-weight: 600; }
+  .si em { font-style: normal; color: var(--mut); }
+  .sl { font-size: 12px; font-weight: 600; color: var(--mut); padding: 16px 12px 4px; }
+  .mid { border-right: 1px solid var(--line); padding: 12px 10px 0; }
+  .mrow { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 16px; }
+  .mrow.on { background: var(--btn2); }
+  .det { padding: 76px 40px 0; position: relative; }
+  .widget { background: var(--card); border-radius: 36px; box-shadow: 0 10px 30px rgba(60,30,10,.16); }
+  .rules { margin-top: 36px; background: #fff; border-radius: 36px; padding: 28px 34px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .rules h3 { font-size: 15px; font-weight: 600; color: #6B635A; margin-bottom: 10px; }
+  .rules li { font-size: 16px; line-height: 1.45; list-style: none; padding: 4px 0; }
+  .rules b { font-weight: 600; }
+
+  /* Boards 4 to 7 */
+  .hc { --sec:#544D45; --mut:#544D45; --accent:#8A2B08; --btn:#8A2B08; --ring:#6E260C; --track:#948A80; --edge:#544D45; --line:#B5AA9E; --pill:rgba(138,43,8,.14); }
+  .dk.hc { --sec:#CFC6BC; --mut:#CFC6BC; --accent:#FFB088; --btn:#FFB088; --ring:#FFBE9A; --track:#746B62; --edge:#CFC6BC; --line:#5A5048; --pill:rgba(255,176,136,.2); }
+  .hc .card, .hc .rows, .hc .go { box-shadow: inset 0 0 0 1.5px var(--edge); }
+  .hc .tab { border: 1.5px solid var(--edge); }
+  .gb.on { background: var(--btn); color: var(--onbtn); border-color: transparent; }
+  .val { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 17px; white-space: nowrap; }
+  .val svg { width: 16px; height: 16px; color: var(--accent); }
+  .row .val { margin-left: 0; }
+  .red { color: #C4261D; }
+  .dk .red { color: #FF6B5E; }
+  .btn.del { background: #C4261D; color: #fff; }
+  .caret { width: 2px; height: 22px; background: var(--accent); margin-left: -6px; }
+  .kb { position: absolute; left: 0; right: 0; bottom: 0; background: #DDD6CE; padding: 10px 4px 38px; z-index: 3; border-radius: 26px 26px 0 0; }
+  .kr { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
+  .k { width: 33px; height: 42px; border-radius: 7px; background: #fff; color: #1C1917; font-style: normal; font-size: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 0 rgba(0,0,0,.22); }
+  .k.w { width: 46px; background: #BDB5AC; font-size: 15px; }
+  .k.sp { flex: 1; font-size: 15px; }
+  .k.go2 { width: 92px; background: var(--btn); color: #fff; font-size: 15px; font-weight: 600; }
+  .menu { position: absolute; top: 106px; right: 16px; width: 262px; background: var(--card); border-radius: 24px; box-shadow: 0 16px 44px rgba(0,0,0,.24); z-index: 7; padding: 4px 0; }
+  .mn { display: flex; justify-content: space-between; align-items: center; padding: 8px 18px; min-height: 50px; font-size: 17px; }
+  .mn + .mn { border-top: 1px solid var(--line); }
+  .mn small { display: block; font-size: 13px; color: var(--mut); }
+  .mn svg { width: 21px; height: 21px; flex: none; }
+  .toast { position: absolute; left: 16px; right: 16px; bottom: 100px; background: #2A2420; color: #F7F1EA; border-radius: 24px; padding: 10px 10px 10px 18px; display: flex; align-items: center; justify-content: space-between; z-index: 4; box-shadow: 0 10px 26px rgba(0,0,0,.24); }
+  .toast small { display: block; font-size: 13px; color: #C9BFB4; }
+  .toast b { font-size: 16px; font-weight: 600; }
+  .undo { height: 44px; padding: 0 18px; border-radius: 22px; background: rgba(255,255,255,.16); display: flex; align-items: center; font-size: 15px; font-weight: 600; }
+  .swact { position: absolute; right: 0; top: 0; bottom: 0; width: 96px; border-radius: 26px; background: var(--btn2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 13px; font-weight: 600; }
+  .swact svg { width: 24px; height: 24px; color: var(--accent); }
+  .big { font-size: 24px; font-weight: 700; letter-spacing: -0.4px; }
+  .fade { position: absolute; left: 0; right: 0; bottom: 0; height: 150px; background: linear-gradient(to top, var(--bg) 48%, transparent); z-index: 3; }
+  [lang] .card .nm { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 6px; }
+  [lang] .tag { margin-left: 0; }
+  .wtile { padding: 22px; border-radius: 34px; background: linear-gradient(170deg,#F6C9A0,#E98A5B 55%,#8E3B24); display: flex; gap: 18px; }
+  .standby { width: 660px; height: 318px; border-radius: 54px; border: 10px solid #17171a; background: #000; display: flex; gap: 26px; align-items: center; justify-content: center; }
+  .sbt { width: 250px; height: 250px; border-radius: 46px; background: #221D19; color: #F7F1EA; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const B = new URLSearchParams(location.search).get('b') || '1';
+const sv = (d, f) => `<svg viewBox="0 0 24 24" fill="${f ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = {
+  today: sv('<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>'),
+  todayF: sv('<circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>'),
+  people: sv('<circle cx="9" cy="8.5" r="3.3"/><path d="M2.8 19.5c.6-3.4 3-5.2 6.2-5.2s5.6 1.8 6.2 5.2"/><circle cx="17.3" cy="9.3" r="2.5"/><path d="M17.6 14.4c2 .3 3.3 1.7 3.8 4"/>'),
+  peopleF: sv('<circle cx="9" cy="8.5" r="3.3"/><path d="M2.8 19.5c.6-3.4 3-5.2 6.2-5.2s5.6 1.8 6.2 5.2z"/><circle cx="17.3" cy="9.3" r="2.5"/><path d="M17 14.4c2.3.2 3.9 1.6 4.4 4.6h-3.6"/>', 1),
+  settings: sv('<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/>'),
+  settingsF: sv('<path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2.4" fill="currentColor"/><circle cx="9" cy="12" r="2.4" fill="currentColor"/><circle cx="17" cy="17" r="2.4" fill="currentColor"/>'),
+  search: sv('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'),
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  msg: sv('<path d="M12 4c5 0 9 3.2 9 7.3s-4 7.3-9 7.3c-.9 0-1.8-.1-2.6-.3L5 20.500l.9-3.600C4.100 15.600 3 13.600 3 11.300 3 7.200 7 4 12 4z"/>'),
+  call: sv('<path d="M6.500 3.500h3l1.500 4-2 1.500c1 2.200 2.800 4 5 5l1.500-2 4 1.500v3c0 1.100-.9 2-2 2C10.600 18.500 5.500 13.400 4.500 5.500c0-1.100.9-2 2-2z"/>'),
+  chat: sv('<path d="M4 5.500h16v11H10l-4.500 3.500v-3.500H4z"/>'),
+  mail: sv('<rect x="3" y="5.500" width="18" height="13" rx="3"/><path d="M4 7.500l8 6 8-6"/>'),
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 5l-7 7 7 7"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  share: sv('<path d="M12 15V3.500M8 7l4-4 4 4M6 11.500H5v9h14v-9h-1"/>')
+};
+// The warmth ring. frac = share of the group's interval still left (0 when it is time, or past it).
+// An ember dot always sits at 12 o'clock, so an empty ring still reads as a ring. dashed = no date known yet.
+function ring(size, frac, label, o = {}) {
+  const sw = o.sw || Math.max(4, size * 0.09), r = size / 2 - sw / 2 - 1, c = 2 * Math.PI * r, m = size / 2;
+  const tr = o.track || 'var(--track)', col = o.color || 'var(--ring)';
+  const track = o.dashed
+    ? `<circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="var(--edge)" stroke-width="${Math.max(2, sw * .55)}" stroke-dasharray="${sw * .5} ${sw * 1.3}" stroke-linecap="round"/>`
+    : `<circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="${tr}" stroke-width="${sw}"/>`;
+  const arc = o.dashed ? '' : (frac > 0.02 ? `<circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${(c * Math.min(frac, .999)).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 ${m} ${m})"/>` : `<circle cx="${m}" cy="${sw / 2 + 1}" r="${sw / 2}" fill="${col}"/>`);
+  const text = `<text x="${m}" y="${m + size * .1}" text-anchor="middle" font-size="${size * .29}" font-weight="600" fill="${o.fill || 'var(--sec)'}">${label || ''}</text>`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="flex:none">${track}${arc}${text}</svg>`;
+}
+const glyph = (s, color = '#FFF6EC') => { const r = s * .33, c = 2 * Math.PI * r; return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${s / 2}" cy="${s / 2}" r="${r}" fill="none" stroke="${color}" stroke-width="${s * .125}" stroke-linecap="round" stroke-dasharray="${(c * .78).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-60 ${s / 2} ${s / 2})"/></svg>`; };
+const tab = (on, L = ['Today', 'People', 'Settings']) => `<div class="tab">${['today', 'people', 'settings'].map((k, i) => `<div class="tb${k === on ? ' on' : ''}">${I[k + (k === on ? 'F' : '')]}${L[i]}</div>`).join('')}</div>`;
+const shell = (body, cls = '') => `<div class="phone th ${cls}"><div class="island"></div><div class="status">9:41</div>${body}</div>`;
+const capd = (html, t, s) => `<div>${html}<div class="cap">${t}<small>${s}</small></div></div>`;
+const P = [
+  { i: 'AR', n: 'Aditi Rao', t: 'Last in touch 5 months ago', s: '5 months ago', l: 'Last time: her new job', f: 0 },
+  { i: 'BC', n: 'Ben Carter', t: 'Last in touch 9 weeks ago', s: '9 weeks ago', l: 'Last time: moving to Leeds', f: 0 },
+  { i: 'DS', n: 'Dev Shah', t: 'Last in touch 3 weeks ago', s: '3 weeks ago', l: 'Last time: the house move', f: .65, b: 'Birthday · Friday' }
+];
+const pcard = (p, st = '') => `<div class="card" style="${st}">${ring(52, p.f, p.i)}<div><div class="nm">${p.n}${p.b ? `<span class="tag">${p.b}</span>` : ''}</div><div class="tm">${p.t}</div><div class="ls">${p.l}</div></div><div class="go">${I.msg}</div></div>`;
+
+const welcome = () => shell(`<div class="center" style="padding:70px 30px 0">
+  <div class="appicon" style="width:104px;height:104px;border-radius:25px;margin:0 auto 26px">${glyph(66)}</div>
+  <div style="font-size:34px;font-weight:700;letter-spacing:-.6px">Been a While</div>
+  <div style="font-size:20px;color:var(--sec);margin-top:8px;line-height:1.3;padding:0 20px;text-wrap:balance">Stay close, a few people at a time.</div></div>
+  <div style="padding:40px 34px 0">${['Choose the people you want to stay close to', 'Get a short list each day', 'Start a message or call in one tap'].map((t, i) => `<div style="display:flex;gap:14px;align-items:center;font-size:17px;line-height:1.3;margin-bottom:18px"><div class="num">${i + 1}</div>${t}</div>`).join('')}</div>
+  <div class="bar"><div class="btn">Choose your people</div><div class="fn" style="margin-top:14px">No sign-up. Your list stays on your devices<br>and in your own iCloud.</div></div>`);
+
+const picks = [['AR', 'Aditi Rao', 'Birthday in March', 1], ['BC', 'Ben Carter', 'Added this year', 1], ['CM', 'Chloe Martin', 'Birthday in June', 1], ['DS', 'Dev Shah', 'Brother', 1], ['ER', 'Elena Rossi', 'Added this year', 1], ['FO', 'Farid Omar', 'Birthday in January', 0], ['GL', 'Grace Lin', 'Sister-in-law', 0]];
+const chooserBody = bar => `<div class="nav"><div class="gb">${I.back}</div><b>Choose people</b><div style="width:44px"></div></div>
+  <div class="field">${I.search}Search your contacts</div>
+  <div class="lab">Suggested from your contacts</div>
+  <div class="rows">${picks.map(p => `<div class="pick"><div class="av">${p[0]}</div><div><div class="nm">${p[1]}</div><div class="ls" style="margin-top:1px">${p[2]}</div></div><div class="tick${p[3] ? ' on' : ''}">${p[3] ? I.check : ''}</div></div>`).join('')}</div>
+  ${bar ? '<div class="bar"><div class="btn">Continue</div><div class="fn" style="margin-top:10px">5 people chosen</div></div>' : ''}`;
+const chooser = () => shell(chooserBody(true));
+const groups = [['Family', 'Every 3 weeks', 0], ['Close friends', 'Every 2 months', 1], ['Colleagues', 'Every 6 months', 0], ['Other', 'Every year', 0]];
+const addAs = cls => shell(chooserBody(false) + `<div class="scrim"></div><div class="sheet"><div class="grab"></div><div class="gb x">${I.close}</div>
+  <div class="st" style="margin-top:14px">Choose a group</div><div class="ss">For the 5 people you chose. The group sets how often each person comes up. You can change it any time.</div>
+  <div class="rows">${groups.map(g => `<div class="row" style="min-height:62px"><div><div class="nm">${g[0]}</div><div class="tm" style="margin-top:0">${g[1]}</div></div>${g[2] ? `<span style="color:var(--accent);width:24px;height:24px;display:flex">${I.check}</span>` : ''}</div>`).join('')}</div>
+  <div class="rows"><div class="row"><span>Choose for each person</span><em>${I.chev}</em></div></div>
+  <div class="btn" style="margin-top:14px">Add 5 people</div></div>`, cls);
+const today = cls => shell(`<div class="lt">Today</div><div class="sub">3 people</div>${P.map(pcard).join('')}
+  <div class="sec">Coming up</div><div class="rows"><div class="row"><span>This week</span><em>6 people ${I.chev}</em></div><div class="row"><span>Next 30 days</span><em>14 people ${I.chev}</em></div></div>${tab('today')}`, cls);
+const personBody = () => `<div class="nav"><div class="gb">${I.back}</div><div class="gb">${I.more}</div></div>
+  <div class="center" style="margin-top:-6px">${ring(96, 0, 'AR', { sw: 8 })}
+  <div style="font-size:28px;font-weight:700;letter-spacing:-.5px;margin-top:8px">Aditi Rao</div>
+  <div class="tm" style="font-size:17px">Last in touch 5 months ago</div><div class="ls" style="margin-top:4px">Close friends · Every 2 months</div></div>
+  <div class="btn" style="margin:16px 16px 0">${I.msg}Message</div>
+  <div class="acts">${[['call', 'Call'], ['chat', 'WhatsApp'], ['mail', 'Email']].map(a => `<div class="act">${I[a[0]]}${a[1]}</div>`).join('')}</div>
+  <div class="btn s" style="margin:0 16px 14px">I got in touch</div>
+  <div class="card" style="display:block"><div class="ls" style="margin:0 0 4px;font-weight:600">Last time · 28 June</div><div style="font-size:17px;line-height:1.35">Her new job at the hospital. Starts nights in the autumn.</div></div>
+  <div class="rows"><div class="row"><span>Birthday</span><em>14 March</em></div></div>`;
+const person = cls => shell(personBody() + tab('today'), cls);
+const reached = cls => shell(personBody() + `<div class="scrim"></div><div class="sheet"><div class="grab"></div><div class="gb x">${I.close}</div>
+  <div class="ls" style="font-weight:600;margin-top:14px">Aditi Rao</div><div class="st">Did you get in touch?</div><div class="ss">If so, the next reminder is in about 2 months.</div>
+  <div class="rows"><div class="row"><span>When</span><em>Today ${I.chev}</em></div></div>
+  <div class="ls" style="font-weight:600;margin:14px 4px 6px">Anything to remember for next time?</div><div class="note">Optional</div>
+  <div class="btn" style="margin-bottom:10px">Yes, I did</div><div class="btn s">Not yet</div></div>`, cls);
+const finish = () => shell(`<div class="lt">Today</div><div class="center" style="padding:130px 30px 0">
+  <div style="display:flex;justify-content:center;gap:14px">${P.map(p => `<div>${ring(72, 1, p.i, { sw: 7 })}<div class="ls" style="margin-top:6px">${p.n.split(' ')[0]}</div></div>`).join('')}</div>
+  <div style="font-size:26px;font-weight:700;letter-spacing:-.4px;margin-top:30px">That's everyone for today</div>
+  <div class="tm" style="font-size:17px;margin-top:8px">Back in touch with 3 people</div></div>${tab('today')}`);
+const lookback = () => shell(`<div class="nav"><div class="gb">${I.back}</div><div class="gb">${I.share}</div></div><div class="lt">November</div><div class="sub">Who you were in touch with</div>
+  <div class="stat"><b>14</b><span>people you were in touch with</span></div>
+  <div class="stat"><b>3</b><span>back in touch after 6 months or more</span></div>
+  <div class="rows"><div class="row"><span>October</span><em>11 people ${I.chev}</em></div><div class="row"><span>September</span><em>9 people ${I.chev}</em></div></div>
+  <div class="fn" style="padding:8px 30px 0">Sharing shows the numbers only. Names stay hidden.</div>${tab('settings')}`);
+
+// Board 3
+const dayOne = () => shell(`<div class="lt">Today</div><div class="sub">You're set. 5 people added.</div>
+  <div class="lab" style="padding-top:2px">Start with someone today, if you like</div>
+  ${[['AR', 'Aditi Rao'], ['DS', 'Dev Shah']].map(p => `<div class="card">${ring(52, 0, p[0], { dashed: 1 })}<div><div class="nm">${p[1]}</div><div class="tm">Just added</div></div><div class="go">${I.msg}</div></div>`).join('')}
+  <div class="card" style="display:block;background:transparent;border:1.500px dashed var(--edge)"><div class="nm">The rest arrive a few at a time</div><div class="tm" style="line-height:1.35">Up to 5 people a day, starting tomorrow morning. Nobody shows a time until you've been in touch once.</div></div>${tab('today')}`);
+const PL = [['AR', 'Aditi Rao', '5 months ago', 0], ['BC', 'Ben Carter', '9 weeks ago', 0], ['GL', 'Grace Lin', '7 weeks ago', .15], ['DS', 'Dev Shah', '3 weeks ago', .65], ['CM', 'Chloe Martin', '12 days ago', .8], ['ER', 'Elena Rossi', 'Yesterday', .98], ['FO', 'Farid Omar', 'Just added', 0, 1]];
+const peopleTab = () => shell(`<div class="nav" style="justify-content:flex-end"><div class="gb">${I.plus}</div></div><div class="lt" style="padding-top:0">People</div>
+  <div class="field" style="margin-top:12px">${I.search}Search 214 people</div>
+  <div class="seg"><div class="on">Everyone</div><div>Groups</div></div>
+  <div class="rows">${PL.map(p => `<div class="pick">${ring(40, p[3], p[0], { sw: 4, dashed: p[4] })}<div><div class="nm">${p[1]}</div><div class="ls" style="margin-top:1px">${p[2]}</div></div><span style="margin-left:auto;display:flex">${I.chev}</span></div>`).join('')}</div>${tab('people')}`);
+const settings = () => shell(`<div class="lt" style="padding-top:20px">Settings</div><div style="height:14px"></div>
+  <div class="rows"><div class="row"><span>Groups and how often</span><em>4 ${I.chev}</em></div><div class="row"><span>Daily reminder</span><em>9:00 ${I.chev}</em></div><div class="row"><span>People per day</span><em>Up to 5 ${I.chev}</em></div></div>
+  <div class="rows"><div class="row"><span>Hide names in reminders</span><div class="tg"></div></div><div class="row"><span>Look back</span><em>November ${I.chev}</em></div></div>
+  <div class="rows"><div class="row"><span>iCloud sync</span><em>On ${I.chev}</em></div><div class="row"><span>Back up and export</span><em>${I.chev}</em></div></div>
+  <div class="rows"><div class="row"><span>Privacy</span><em>${I.chev}</em></div><div class="row"><span>Help</span><em>${I.chev}</em></div></div>${tab('settings')}`);
+const permission = () => shell(`<div class="nav"><div class="gb">${I.back}</div><span></span></div>
+  <div class="center" style="padding:70px 34px 0"><div style="width:92px;height:92px;border-radius:50%;background:var(--btn2);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 26px"><span style="width:44px;height:44px;display:flex">${I.people}</span></div>
+  <div style="font-size:28px;font-weight:700;letter-spacing:-.5px">Choose from your contacts</div>
+  <div style="font-size:17px;color:var(--sec);line-height:1.4;margin-top:12px">Been a While asks to see your contacts so you can choose people by name. You can share all of them or only some. Nothing is uploaded.</div></div>
+  <div class="bar"><div class="btn" style="margin-bottom:10px">Continue</div><div class="btn s">Add people by hand</div><div class="fn" style="margin-top:14px">Apple's permission question comes next.</div></div>`);
+
+const home = () => `<div class="phone th" style="background:linear-gradient(170deg,#F6C9A0,#E98A5B 55%,#8E3B24)"><div class="island"></div><div class="status" style="color:#3A1E10">9:41</div>
+  <div style="padding:26px 24px 0;display:flex;gap:18px">
+    <div class="widget center" style="width:170px;height:170px;padding:16px">${ring(70, 0, 'AR', { sw: 6 })}<div class="nm" style="margin-top:8px;font-size:16px">Aditi Rao</div><div class="ls" style="margin-top:1px">5 months ago</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;align-content:start;padding-top:6px">
+      <div class="center" style="font-size:11px;color:#3A1E10;font-weight:600;white-space:nowrap"><div class="appicon" style="width:64px;height:64px;border-radius:15px;margin:0 auto 6px">${glyph(42)}</div>Been a While</div>
+      ${'<div style="width:64px;height:64px;border-radius:15px;background:rgba(255,255,255,.28);margin:0 auto"></div>'.repeat(3)}
+    </div>
+  </div>
+  <div class="widget" style="margin:22px 24px 0;height:170px;padding:12px 18px">
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mut)"><span>Today</span><span>3 people</span></div>
+    ${P.slice(0, 2).map(p => `<div class="mi" style="padding:9px 0">${ring(44, p.f, p.i, { sw: 4 })}<div><div class="nm" style="font-size:16px">${p.n}</div><div class="ls" style="margin-top:0">${p.s}</div></div><div class="ok" style="width:44px;height:44px"></div></div>`).join('')}
+  </div></div>`;
+const lock = () => `<div class="phone th dk" style="background:linear-gradient(175deg,#2A1A12,#120C09 70%)"><div class="island"></div>
+  <div class="center" style="padding-top:78px;color:#F7F1EA"><div style="font-size:20px;font-weight:600;opacity:.85">Wednesday 9 December</div><div style="font-size:96px;font-weight:700;letter-spacing:-3px;line-height:1.05">9:00</div></div>
+  <div style="position:absolute;left:14px;right:14px;bottom:250px;background:rgba(70,58,50,.86);border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:14px;display:flex;gap:12px;color:#F7F1EA">
+    <div class="appicon" style="width:40px;height:40px;border-radius:10px;flex:none;box-shadow:none">${glyph(27)}</div>
+    <div style="flex:1"><div style="display:flex;justify-content:space-between;font-size:15px;font-weight:600"><span>3 people today</span><span style="font-weight:400;color:#C9BFB4;font-size:13px">now</span></div><div style="font-size:15px;line-height:1.3;margin-top:2px">Aditi Rao, Ben Carter and Dev Shah</div></div></div>
+  <div style="position:absolute;left:54px;right:54px;bottom:120px;background:rgba(70,58,50,.86);border:1px solid rgba(255,255,255,.1);border-radius:22px;color:#F7F1EA;font-size:17px;padding:0 18px"><div style="padding:14px 0">Open today's list</div><div style="padding:14px 0;border-top:1px solid rgba(255,255,255,.12)">Remind me this evening</div></div></div>`;
+
+// ---------- Boards 4 to 7: the remaining states ----------
+Object.assign(I, {
+  clock: sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  pencil: sv('<path d="M4 20l1-4L16.5 4.5l3 3L8 19z"/>'),
+  idcard: sv('<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 15.5c.6-1.4 1.7-2 3-2s2.4.6 3 2M15 10h3M15 13.5h3"/>'),
+  trash: sv('<path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7"/>'),
+  cloudOff: sv('<path d="M7 18.5h10a4 4 0 0 0 .7-7.9 5.5 5.5 0 0 0-10.6-1.3A4.6 4.6 0 0 0 7 18.5z"/><path d="M4 4l16 16"/>'),
+  updown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9.5l4-4 4 4M8 14.5l4 4 4-4"/></svg>',
+  xcircle: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7" stroke="#EFE7DD" stroke-width="2.2" stroke-linecap="round"/></svg>'
+});
+const kb = () => `<div class="kb">${['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map((r, i) => `<div class="kr">${i === 2 ? '<i class="k w">⇧</i>' : ''}${[...r].map(c => `<i class="k">${c}</i>`).join('')}${i === 2 ? '<i class="k w">⌫</i>' : ''}</div>`).join('')}<div class="kr" style="margin-bottom:0;padding:0 2px"><i class="k w">123</i><i class="k sp">space</i><i class="k go2">search</i></div></div>`;
+const comingUp = `<div class="sec">Coming up</div><div class="rows"><div class="row"><span>This week</span><em>6 people ${I.chev}</em></div><div class="row"><span>Next 30 days</span><em>14 people ${I.chev}</em></div></div>`;
+const frow = (l, v, o = {}) => `<div class="row"><span>${l}</span>${o.menu ? `<span class="val">${v}${I.updown}</span>` : `<em${o.text ? ' style="color:var(--text)"' : ''}>${v}${o.chev ? ' ' + I.chev : ''}</em>`}</div>`;
+
+// Board 4
+const EP = [['AR', 'Aditi Rao', 'Close friends', 'Every 2 months'], ['BC', 'Ben Carter', 'Colleagues', 'Every 6 months'], ['CM', 'Chloe Martin', 'Close friends', 'Every 2 months'], ['DS', 'Dev Shah', 'Family', 'Every 3 weeks'], ['ER', 'Elena Rossi', 'Other', 'Every year']];
+const eachPerson = () => shell(chooserBody(false) + `<div class="scrim"></div><div class="sheet" style="top:64px"><div class="grab"></div><div class="gb" style="position:absolute;top:18px;left:18px">${I.back}</div><div class="gb x">${I.close}</div>
+  <div class="st" style="margin-top:62px">A group for each person</div><div class="ss">Tap a group to change it. The group sets how often each person comes up.</div>
+  <div class="rows">${EP.map(p => `<div class="pick"><div class="av">${p[0]}</div><div><div class="nm">${p[1]}</div><div class="ls" style="margin-top:1px">${p[3]}</div></div><div class="val">${p[2]}${I.updown}</div></div>`).join('')}</div>
+  <div style="position:absolute;left:20px;right:20px;bottom:34px"><div class="btn">Add 5 people</div></div></div>`);
+const searchField = q => `<div class="field" style="color:var(--text)">${I.search}<span>${q}</span><span class="caret"></span><span style="margin-left:auto;display:flex;color:var(--edge)">${I.xcircle}</span></div>`;
+const searchNav = `<div class="nav"><div style="width:74px"><div class="gb">${I.back}</div></div><b>Choose people</b><span style="font-size:15px;color:var(--sec);width:74px;text-align:right;white-space:nowrap">5 chosen</span></div>`;
+const SR = [['MJ', 'Mark Jensen', 'Birthday in May', 0], ['MI', 'Maya Iyer', 'Already in Been a While', 2], ['CM', 'Chloe Martin', 'Chosen', 1], ['ES', 'Emma Schulz', '', 0], ['FO', 'Farid Omar', 'Birthday in January', 0]];
+const searchResults = () => shell(`${searchNav}${searchField('ma')}<div class="lab">5 contacts</div>
+  <div class="rows">${SR.map(p => `<div class="pick"><div class="av">${p[0]}</div><div><div class="nm"${p[3] === 2 ? ' style="color:var(--sec)"' : ''}>${p[1]}</div>${p[2] ? `<div class="ls" style="margin-top:1px">${p[2]}</div>` : ''}</div>${p[3] === 2 ? `<span style="margin-left:auto;width:22px;height:22px;display:flex;color:var(--edge)">${I.check}</span>` : `<div class="tick${p[3] ? ' on' : ''}">${p[3] ? I.check : ''}</div>`}</div>`).join('')}</div>${kb()}`);
+const noResults = () => shell(`${searchNav}${searchField('zof')}
+  <div class="center" style="padding:54px 40px 0"><div class="big">No contacts match</div><div class="ss" style="font-size:17px;margin-top:8px">Check the spelling, or add this person by hand.</div>
+  <div class="btn s" style="display:inline-flex;padding:14px 26px">Add by hand</div></div>${kb()}`);
+const addByHand = () => shell(`<div class="nav"><div class="gb">${I.close}</div><b>New person</b><div style="width:44px"></div></div>
+  <div class="lab" style="padding-top:16px">Who</div><div class="rows">${frow('Name', 'Zofia Nowak', { text: 1 })}${frow('Phone', 'Optional')}${frow('Email', 'Optional')}</div>
+  <div class="lab" style="padding-top:8px">How often</div><div class="rows">${frow('Group', 'Close friends', { menu: 1 })}${frow('Comes up', 'Every 2 months')}</div>
+  <div class="lab" style="padding-top:8px">Last in touch</div><div class="rows">${frow('Date', 'Not sure', { menu: 1 })}</div>
+  <div class="fn" style="padding:6px 30px 0">Saved in Been a While only. Your contacts aren't changed.</div>
+  <div class="bar"><div class="btn">Add person</div></div>`);
+const personMenu = () => shell(personBody() + tab('today') + `<div class="scrim" style="background:rgba(20,14,10,.14)"></div><div class="menu">
+  <div class="mn"><div>Later<small>Comes back in 1 week</small></div>${I.clock}</div>
+  <div class="mn"><span>Edit</span>${I.pencil}</div>
+  <div class="mn"><span>Open in Contacts</span>${I.idcard}</div>
+  <div class="mn red"><span>Remove</span>${I.trash}</div></div>`);
+const editBody = () => `<div class="nav"><div class="gb">${I.close}</div><b>Edit</b><div class="gb on">${I.check}</div></div>
+  <div style="display:flex;gap:14px;align-items:center;padding:14px 22px 16px">${ring(56, 0, 'AR', { sw: 5 })}<div><div class="nm" style="font-size:20px">Aditi Rao</div><div class="ls">Name, phone and email come from Contacts</div></div></div>
+  <div class="rows">${frow('Group', 'Close friends', { menu: 1 })}${frow('How often', 'Same as group', { menu: 1 })}${frow('Last in touch', '28 June', { chev: 1 })}</div>
+  <div class="rows">${frow('Birthday', '14 March')}${frow('How you met', 'University, 2011', { chev: 1 })}</div>
+  <div class="lab" style="padding-top:8px">Last time</div><div class="card" style="display:block"><div style="font-size:17px;line-height:1.35">Her new job at the hospital. Starts nights in the autumn.</div></div>
+  <div class="rows"><div class="row"><span>Open in Contacts</span><em>${I.chev}</em></div><div class="row red"><span>Remove from Been a While</span></div></div>`;
+const removeConfirm = () => shell(editBody() + `<div class="scrim"></div><div class="sheet center"><div class="grab"></div>
+  <div class="ls" style="font-weight:600;margin-top:14px">Aditi Rao</div><div class="st" style="padding:0">Remove from Been a While?</div>
+  <div class="ss" style="padding:0 10px">Your note and dates for this person are deleted on all your devices. They stay in your contacts.</div>
+  <div class="btn del" style="margin-bottom:10px">Remove</div><div class="btn s">Cancel</div></div>`);
+const personSparse = () => shell(`<div class="nav"><div class="gb">${I.back}</div><div class="gb">${I.more}</div></div>
+  <div class="center" style="margin-top:-6px">${ring(96, 0, 'ER', { sw: 8, dashed: 1 })}
+  <div style="font-size:28px;font-weight:700;letter-spacing:-.5px;margin-top:8px">Elena Rossi</div>
+  <div class="tm" style="font-size:17px">Just added</div><div class="ls" style="margin-top:4px">Other · Every year</div></div>
+  <div class="btn" style="margin:16px 16px 10px">${I.mail}Email</div>
+  <div class="btn s" style="margin:0 16px 14px">I got in touch</div>
+  <div class="card" style="display:block"><div class="ls" style="margin:0 0 4px;font-weight:600">Last time</div><div style="font-size:17px;line-height:1.35;color:var(--sec)">Nothing noted yet. After you've been in touch, you can add a line to remember for next time.</div></div>
+  <div class="rows"><div class="row"><span>Birthday</span><em>Add ${I.chev}</em></div><div class="row"><span>Add a phone number</span><em>Contacts ${I.chev}</em></div></div>${tab('people')}`);
+
+// Board 5
+const P5 = [P[0], P[1], { i: 'GL', n: 'Grace Lin', t: 'Last in touch 7 weeks ago', l: 'Last time: her marathon', f: 0 }, { i: 'CM', n: 'Chloe Martin', t: 'Last in touch 4 months ago', l: 'Last time: the wedding plans', f: 0 }, P[2]];
+const todaySwipe = () => shell(`<div class="lt">Today</div><div class="sub">3 people</div>
+  <div style="position:relative;margin:0 16px 10px"><div class="swact">${I.clock}Later</div>${pcard(P[0], 'margin:0;transform:translateX(-106px)')}</div>
+  ${P.slice(1).map(p => pcard(p)).join('')}${comingUp}${tab('today')}`);
+const todayLater = () => shell(`<div class="lt">Today</div><div class="sub">2 people</div>${P.slice(1).map(p => pcard(p)).join('')}${comingUp}
+  <div class="toast"><div><b>Aditi Rao</b><small>Back on 16 December</small></div><div class="undo">Undo</div></div>${tab('today')}`);
+const todayOver = () => shell(`<div class="lt">Today</div><div class="sub">5 people</div>${P5.map(p => pcard(p)).join('')}
+  <div class="rows"><div class="row" style="min-height:62px"><div><div>9 more people</div><div class="ls" style="margin-top:1px">No rush. They come up over the next few days.</div></div>${I.chev}</div></div>${tab('today')}`);
+const todayOne = () => shell(`<div class="lt">Today</div><div class="sub">1 person</div>${pcard({ ...P[2], b: 'Birthday today' })}${comingUp}${tab('today')}`);
+const todayNone = () => shell(`<div class="lt">Today</div><div class="sub">No one today</div>
+  <div class="card" style="display:block;padding:18px 20px"><div class="nm">Your next list is on Friday</div><div class="tm">2 people</div></div>${comingUp}
+  <div class="rows"><div class="row"><span>Choose someone yourself</span><em>People ${I.chev}</em></div></div>${tab('today')}`);
+const NM = [['AK', 'Alexandria Konstantinopoulos-Montgomery', 'Last in touch 4 months ago', 0], ['AR', 'Aditi Rao', 'Last in touch 5 months ago', 0], ['AR', 'Arjun Reddy', 'Last in touch 10 weeks ago', 0], ['田中', '田中 美咲', 'Last in touch 3 months ago', 0], ['M', 'Mum', 'Last in touch 3 weeks ago', .1]];
+const todayNames = () => shell(`<div class="lt">Today</div><div class="sub">5 people</div>
+  ${NM.map(p => `<div class="card">${ring(52, p[3], p[0])}<div style="min-width:0;flex:1"><div class="nm" style="overflow-wrap:anywhere">${p[1]}</div><div class="tm">${p[2]}</div></div><div class="go" style="margin-left:0">${I.msg}</div></div>`).join('')}${tab('today')}`);
+const icloudOff = () => shell(`<div class="nav"><div class="gb">${I.back}</div><span></span></div><div class="lt" style="padding-top:4px">iCloud sync</div><div style="height:16px"></div>
+  <div class="card" style="display:block;padding:20px"><div style="width:52px;height:52px;border-radius:50%;background:var(--btn2);color:var(--accent);display:flex;align-items:center;justify-content:center;margin-bottom:12px"><span style="width:26px;height:26px;display:flex">${I.cloudOff}</span></div>
+    <div class="nm" style="font-size:20px">Sync is off</div><div class="tm" style="line-height:1.4;margin-top:4px">This iPhone isn't signed in to iCloud. Your list is saved on this iPhone, and nothing is lost.</div>
+    <div class="btn s" style="margin-top:16px">Open Settings</div></div>
+  <div class="rows">${frow('On this iPhone', '214 people')}${frow('Last synced', 'Never')}</div>
+  <div class="fn" style="padding:6px 30px 0">Sync starts on its own once you sign in. Until then, Back up and export keeps a copy.</div>${tab('settings')}`);
+const noAccess = () => shell(`<div class="nav"><div class="gb">${I.back}</div><b>Choose people</b><div style="width:44px"></div></div>
+  <div class="center" style="padding:90px 34px 0"><div style="width:92px;height:92px;border-radius:50%;background:var(--btn2);color:var(--accent);display:flex;align-items:center;justify-content:center;margin:0 auto 26px"><span style="width:44px;height:44px;display:flex">${I.people}</span></div>
+  <div class="big" style="font-size:26px">Been a While can't see your contacts</div>
+  <div style="font-size:17px;color:var(--sec);line-height:1.4;margin-top:12px">You can allow it in Settings, or add people by hand. Either way works.</div></div>
+  <div class="bar"><div class="btn" style="margin-bottom:10px">Open Settings</div><div class="btn s">Add people by hand</div></div>`);
+
+// Board 6
+const WH = '#F7F1EA';
+const lockWidgets = () => `<div class="phone th dk" style="background:linear-gradient(175deg,#2A1A12,#120C09 70%)"><div class="island"></div>
+  <div class="center" style="padding-top:74px;color:${WH}"><div style="font-size:18px;font-weight:600;display:flex;gap:6px;justify-content:center;align-items:center">${glyph(20, WH)}3 people today</div><div style="font-size:96px;font-weight:700;letter-spacing:-3px;line-height:1.05">9:41</div></div>
+  <div style="display:flex;gap:14px;justify-content:center;align-items:center;margin-top:16px;color:${WH}">
+    <div style="width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center">${ring(62, 0, 'AR', { sw: 5, color: WH, track: 'rgba(255,255,255,.3)', fill: WH })}</div>
+    <div style="width:178px;height:76px;border-radius:22px;background:rgba(255,255,255,.14);padding:9px 14px"><div style="font-size:15px;font-weight:600">Aditi Rao</div><div style="font-size:13px;opacity:.86">5 months ago</div><div style="font-size:13px;opacity:.86">and 2 more people</div></div>
+  </div></div>`;
+const wsmall = (inner, st = '') => `<div class="widget" style="width:170px;height:170px;padding:16px;display:flex;flex-direction:column;${st}">${inner}</div>`;
+const whead = (r = '') => `<div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mut)"><span>Today</span><span>${r}</span></div>`;
+const wtile = (inner, t, s) => capd(`<div class="wtile th">${inner}</div>`, t, s);
+const watch = (inner, st = '') => `<div class="watch th dk" style="${st}">${inner}</div>`;
+
+// Board 7: Apple's largest text size (AX5): Large Title 60, Title 58/56, Body and Headline 53, Subheadline 49, Footnote 44
+const axCard = p => `<div class="card" style="display:block;padding:18px">${ring(64, p.f, p.i, { sw: 6 })}
+  <div style="font-size:53px;font-weight:600;letter-spacing:-.8px;line-height:1.15;margin-top:8px">${p.n}</div>
+  <div style="font-size:49px;color:var(--sec);line-height:1.15;margin-top:4px">${p.t}</div>
+  <div style="font-size:44px;color:var(--mut);line-height:1.15;margin-top:6px">${p.l}</div>
+  <div class="btn s" style="font-size:53px;padding:12px;margin-top:14px;border-radius:44px">Message</div></div>`;
+const axToday = () => shell(`<div class="lt" style="font-size:60px;letter-spacing:-1.2px;line-height:1.1">Today</div><div class="sub" style="font-size:53px;line-height:1.15;padding-bottom:14px">3 people</div>${P.slice(0, 2).map(axCard).join('')}<div class="fade"></div>${tab('today')}`);
+const axPerson = () => shell(`<div class="nav"><div class="gb">${I.back}</div><div class="gb">${I.more}</div></div>
+  <div style="padding:6px 22px 0">${ring(96, 0, 'AR', { sw: 8 })}
+  <div style="font-size:58px;font-weight:700;letter-spacing:-1px;line-height:1.12;margin-top:8px">Aditi Rao</div>
+  <div style="font-size:53px;color:var(--sec);line-height:1.15;margin-top:2px">Last in touch 5 months ago</div>
+  <div style="font-size:44px;color:var(--mut);line-height:1.15;margin-top:6px">Close friends<br>Every 2 months</div></div>
+  <div class="btn" style="font-size:53px;padding:12px;margin:16px 16px 10px;border-radius:44px">Message</div>
+  <div class="btn s" style="font-size:53px;padding:12px;margin:0 16px 10px;border-radius:44px;background:var(--card)">Call</div>
+  <div class="btn s" style="font-size:53px;padding:12px;margin:0 16px 10px;border-radius:44px;background:var(--card)">WhatsApp</div><div class="fade"></div>${tab('today')}`);
+const axSheet = () => shell(personBody() + `<div class="scrim"></div><div class="sheet" style="top:64px"><div class="grab"></div><div class="gb x">${I.close}</div>
+  <div style="font-size:44px;font-weight:600;color:var(--mut);line-height:1.15;margin-top:44px">Aditi Rao</div>
+  <div style="font-size:56px;font-weight:700;letter-spacing:-1px;line-height:1.1;margin-top:2px">Did you get in touch?</div>
+  <div style="font-size:49px;color:var(--sec);line-height:1.15;margin-top:8px">If so, the next reminder is in about 2 months.</div>
+  <div class="rows" style="margin-top:16px"><div class="row" style="display:block;font-size:53px;line-height:1.15;padding:14px 0">When<div style="color:var(--sec)">Today</div></div></div>
+  <div class="bar" style="padding:30px 20px 34px"><div class="btn" style="font-size:53px;padding:12px;border-radius:44px">Yes, I did</div></div></div>`);
+const axRow = (l, v) => `<div class="row" style="display:block;font-size:53px;line-height:1.15;padding:16px 0">${l}<div style="color:var(--sec)">${v}</div></div>`;
+const axSettings = () => shell(`<div class="lt" style="font-size:60px;letter-spacing:-1.2px;line-height:1.1;padding-top:14px">Settings</div><div style="height:14px"></div>
+  <div class="rows">${axRow('Groups and how often', '4')}${axRow('Daily reminder', '9:00')}${axRow('People per day', 'Up to 5')}</div><div class="fade"></div>${tab('settings')}`);
+const todayL = (L, lang) => `<div lang="${lang}">${shell(`<div class="lt">${L.today}</div><div class="sub">${L.count}</div>${L.people.map(p => pcard(p)).join('')}
+  <div class="sec">${L.coming}</div><div class="rows"><div class="row"><span>${L.week}</span><em>${L.weekN} ${I.chev}</em></div><div class="row"><span>${L.month}</span><em>${L.monthN} ${I.chev}</em></div></div>${tab('today', L.tabs)}`)}</div>`;
+const DE = { today: 'Heute', count: '3 Personen', coming: 'Demnächst', week: 'Diese Woche', weekN: '6 Personen', month: 'Nächste 30 Tage', monthN: '14 Personen', tabs: ['Heute', 'Personen', 'Einstellungen'], people: [
+  { i: 'AR', n: 'Aditi Rao', t: 'Zuletzt in Kontakt vor 5 Monaten', l: 'Letztes Mal: ihr neuer Job', f: 0 },
+  { i: 'BC', n: 'Ben Carter', t: 'Zuletzt in Kontakt vor 9 Wochen', l: 'Letztes Mal: Umzug nach Leeds', f: 0 },
+  { i: 'DS', n: 'Dev Shah', t: 'Zuletzt in Kontakt vor 3 Wochen', l: 'Letztes Mal: der Umzug ins Haus', f: .65, b: 'Geburtstag · Freitag' }] };
+const JA = { today: '今日', count: '3人', coming: '今後', week: '今週', weekN: '6人', month: '今後30日間', monthN: '14人', tabs: ['今日', 'ピープル', '設定'], people: [
+  { i: '田中', n: '田中 美咲', t: '最後の連絡：5か月前', l: '前回：新しい仕事', f: 0 },
+  { i: '佐藤', n: '佐藤 健', t: '最後の連絡：9週間前', l: '前回：大阪への引っ越し', f: 0 },
+  { i: '鈴木', n: '鈴木 陽子', t: '最後の連絡：3週間前', l: '前回：家の購入', f: .65, b: '誕生日 · 金曜日' }] };
+
+const root = document.getElementById('root');
+const footer = '<p class="foot">Design preview after review · names are placeholders · initials stand in for contact photos · the icon is a sketch of the idea, not final artwork</p>';
+if (B === '1') {
+  root.innerHTML = `<div class="top"><h1>Been a While · Ember on iPhone</h1><p>After the review. The eight screens you'd see most.</p></div>
+  <div class="grid">
+    ${capd(welcome(), '1 · Welcome', 'One screen, one button')}
+    ${capd(chooser(), '2 · Choose people', 'Search first, and why each is suggested')}
+    ${capd(addAs(), '3 · Choose a group', 'One group for everyone you chose')}
+    ${capd(today(''), '4 · Today', 'Message straight from the list')}
+    ${capd(person(''), '5 · Person', 'Message is the main button')}
+    ${capd(reached(), '6 · Back from Messages', 'With a date, and a way to close')}
+    ${capd(finish(), '7 · Quiet finish', 'The rings you refilled today')}
+    ${capd(lookback(), '8 · Look back', 'Numbers only when shared')}
+  </div>${footer}`;
+} else if (B === '2') {
+  root.innerHTML = `<div class="top"><h1>Been a While · Ember everywhere else</h1><p>After the review. Dark mode, widgets, the reminder, Watch, Mac and iPad.</p></div>
+  <div class="grid">
+    ${capd(today('dk'), 'Today · dark', 'Warm charcoal, never pure black')}
+    ${capd(person('dk'), 'Person · dark', 'Same layout, brighter coral')}
+    ${capd(home(), 'Home Screen widgets', 'Two people, with full-size buttons')}
+    ${capd(lock(), 'Daily reminder', 'The two choices appear on a long press')}
+  </div>
+  <div class="wrow">
+    ${capd(`<div class="watch th dk"><div class="wt"><span style="color:#FF8A50">Today</span><span>9:41</span></div>${P.map(p => `<div class="wr">${ring(30, p.f, '', { sw: 4 })}<div>${p.n}<small>${p.s}</small></div></div>`).join('')}</div>`, 'Watch · today', 'A glance')}
+    ${capd(`<div class="watch th dk center" style="padding-top:12px">${ring(46, 0, 'AR', { sw: 5, fill: '#F7F1EA' })}<div style="font-size:15px;font-weight:600;margin-top:2px">Aditi Rao</div><div style="font-size:12px;color:#B0A69B">5 months ago</div><div class="wb" style="background:#FF7A3D;color:#1C120C;margin-top:6px">I got in touch</div><div class="wb" style="background:#2E2722">Later</div></div>`, 'Watch · person', 'Two full-size buttons')}
+    ${capd(`<div class="th"><div class="menubar"><span style="display:flex;align-items:center;gap:5px">${glyph(18, '#fff')}3</span><span>Wed 9 Dec  9:41</span></div><div class="panel"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--mut);padding:0 4px 4px"><span>Today</span><span>3 people</span></div>${P.map(p => `<div class="mi">${ring(38, p.f, p.i, { sw: 4 })}<div><div class="nm" style="font-size:15px">${p.n}</div><div class="ls" style="margin-top:0">${p.t}</div></div><div class="ok"></div></div>`).join('')}<div style="border-top:1px solid var(--line);margin-top:4px;padding-top:4px"><div class="ml">Open Been a While</div><div class="ml">Settings…</div><div class="ml">Quit</div></div></div></div>`, 'Mac · menu bar', 'An empty circle fills when you tap it')}
+    ${capd(`<div class="icons" style="padding-top:20px"><div><i class="appicon">${glyph(72)}</i>Default</div><div><i style="background:#1C1613;box-shadow:0 10px 24px rgba(0,0,0,.2)">${glyph(72, '#FF7A3D')}</i>Dark</div><div><i style="background:linear-gradient(160deg,#D9D4CF,#A9A29B);box-shadow:0 10px 24px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.6)">${glyph(72, '#fff')}</i>Tinted</div></div>`, 'Icon', 'Follows the Home Screen style you pick')}
+  </div>
+  <div class="win th"><div class="side"><div class="dots"><i></i><i></i><i></i></div>
+      <div class="si on"><span>Today</span><span>3</span></div><div class="si"><span>People</span><em>214</em></div>
+      <div class="sl">Groups</div>${[['Family', 18], ['Close friends', 29], ['Colleagues', 63], ['Other', 104]].map(g => `<div class="si"><span>${g[0]}</span><em>${g[1]}</em></div>`).join('')}
+      <div class="si" style="margin-top:auto"><span>Settings</span></div></div>
+    <div class="mid"><div style="display:flex;gap:10px;align-items:center;padding:0 4px 6px"><div class="field" style="margin:0;flex:1;height:40px;font-size:15px">${I.search}Search</div><div class="gb">${I.plus}</div></div>
+      <div class="lt" style="font-size:26px;padding:10px 12px 0">Today</div><div class="sub" style="font-size:15px;padding:2px 12px 10px">3 people</div>
+      ${P.map((p, i) => `<div class="mrow${i ? '' : ' on'}">${ring(42, p.f, p.i, { sw: 4 })}<div><div class="nm" style="font-size:16px">${p.n}${p.b ? `<span class="tag">${p.b}</span>` : ''}</div><div class="tm" style="font-size:14px">${p.t}</div></div></div>`).join('')}</div>
+    <div class="det"><div style="position:absolute;top:16px;right:24px;display:flex;gap:10px;align-items:center"><div class="btn s" style="padding:0 18px;height:44px;font-size:15px;white-space:nowrap">I got in touch</div><div class="gb">${I.more}</div></div>
+      <div style="display:flex;gap:22px;align-items:center">${ring(96, 0, 'AR', { sw: 8 })}<div><div style="font-size:30px;font-weight:700;letter-spacing:-.5px">Aditi Rao</div><div class="tm" style="font-size:17px">Last in touch 5 months ago</div><div class="ls" style="margin-top:4px">Close friends · Every 2 months</div></div></div>
+      <div style="display:flex;gap:10px;margin:26px 0 18px;white-space:nowrap"><div class="btn" style="padding:0 22px;height:44px;font-size:15px">${I.msg}Message</div>${[['call', 'Call'], ['chat', 'WhatsApp'], ['mail', 'Email']].map(a => `<div class="btn s" style="padding:0 18px;height:44px;font-size:15px;background:var(--card)"><span style="width:20px;height:20px;display:flex;color:var(--accent)">${I[a[0]]}</span>${a[1]}</div>`).join('')}</div>
+      <div class="card" style="display:block;margin:0 0 10px"><div class="ls" style="margin:0 0 4px;font-weight:600">Last time · 28 June</div><div style="font-size:17px;line-height:1.35">Her new job at the hospital. Starts nights in the autumn.</div></div>
+      <div class="rows" style="margin:0"><div class="row"><span>Birthday</span><em>14 March</em></div><div class="row"><span>How you met</span><em>University, 2011</em></div></div></div></div>
+  <div class="cap" style="margin-top:16px">iPad and Mac<small>Sidebar, list and detail, with search and add at the top</small></div>${footer}`;
+} else if (B === '3') {
+  root.innerHTML = `<div class="top"><h1>Been a While · screens the review asked for</h1><p>Four screens that were missing, and the rules that apply to every screen.</p></div>
+  <div class="grid">
+    ${capd(permission(), 'Before the contacts question', 'Says why, and offers a way without it')}
+    ${capd(dayOne(), 'Today on day one', 'Honest: no invented times')}
+    ${capd(peopleTab(), 'People', 'Where you see every ring, full to empty')}
+    ${capd(settings(), 'Settings', 'Groups, the reminder and your data')}
+  </div>
+  <div class="rules">
+    <div><h3>The ring, one rule</h3><ul>
+      <li><b>Full</b> right after you've been in touch.</li>
+      <li><b>Empties</b> steadily across the group's interval.</li>
+      <li><b>Empty with an ember dot</b> when it's time, and after.</li>
+      <li><b>Dashed</b> when no date is known yet.</li>
+      <li>Used for people only, never as decoration.</li></ul></div>
+    <div><h3>Words, one per idea</h3><ul>
+      <li><b>In touch</b> for any contact: a call, a message, a visit.</li>
+      <li><b>I got in touch</b> to log it. <b>Later</b> to postpone.</li>
+      <li><b>People</b> in the app, <b>contacts</b> for the address book.</li>
+      <li>Times are shown only from a date you gave, and round down.</li>
+      <li>A name always sits on its own line, never inside a sentence.</li></ul></div>
+    <div><h3>Built in from the start</h3><ul>
+      <li><b>Large text:</b> cards restack, buttons stack, labels sit above values.</li>
+      <li><b>Increased Contrast:</b> a second, stronger set of these colours.</li>
+      <li><b>VoiceOver:</b> each card is read as one sentence with the time in words.</li>
+      <li><b>Reduce Motion:</b> the ring fades to full; nothing sweeps or bounces.</li>
+      <li><b>Every button</b> is at least 44 points tall.</li></ul></div>
+  </div>${footer}`;
+} else if (B === '4') {
+  root.innerHTML = `<div class="top"><h1>Been a While · adding and editing people</h1><p>The rest of the flow: mixed groups, search, adding by hand, editing and removing.</p></div>
+  <div class="grid">
+    ${capd(eachPerson(), 'A group for each person', 'For a mixed batch. One tap per person')}
+    ${capd(searchResults(), 'Search results', 'Best matches first, and who is already added')}
+    ${capd(noResults(), 'No match', 'Says so, and offers a way forward')}
+    ${capd(addByHand(), 'Add by hand', 'A name is enough')}
+    ${capd(personMenu(), 'The “…” menu', 'Later, Edit, Contacts and Remove')}
+    ${capd(shell(editBody()), 'Edit', 'Group, pace, dates and your note')}
+    ${capd(removeConfirm(), 'Remove', 'Asks first, and says what is kept')}
+    ${capd(personSparse(), 'Little to go on', 'One way to reach them, no note yet')}
+  </div>
+  <div class="rules">
+    <div><h3>Where details come from</h3><ul>
+      <li><b>Name, phone, email and birthday</b> are read from Contacts and never written back.</li>
+      <li><b>Group, pace, dates and notes</b> belong to Been a While.</li>
+      <li>A person added by hand lives in Been a While only.</li></ul></div>
+    <div><h3>When something is missing</h3><ul>
+      <li><b>One way to reach them:</b> that one becomes the main button.</li>
+      <li><b>No phone or email:</b> “I got in touch” becomes the main button.</li>
+      <li><b>No note yet:</b> the card says so, and how one gets there.</li></ul></div>
+    <div><h3>Contacts access</h3><ul>
+      <li><b>All contacts:</b> the full list, with suggestions.</li>
+      <li><b>Only some:</b> those are shown, with “Share more contacts”.</li>
+      <li><b>None:</b> see the next board. Adding by hand always works.</li></ul></div>
+  </div>${footer}`;
+} else if (B === '5') {
+  root.innerHTML = `<div class="top"><h1>Been a While · Today in every state</h1><p>Later, a full list, a short list, an empty list, awkward names, and when iCloud or Contacts is off.</p></div>
+  <div class="grid">
+    ${capd(todaySwipe(), 'Swipe for Later', 'Swipe the other way for “I got in touch”')}
+    ${capd(todayLater(), 'After Later', 'The date it comes back, and Undo')}
+    ${capd(todayOver(), 'More than the day’s limit', 'Five shown. The rest wait quietly')}
+    ${capd(todayOne(), 'One person', 'Singular wording, and a birthday reason')}
+    ${capd(todayNone(), 'No one today', 'Not the finish screen: nothing was due')}
+    ${capd(todayNames(), 'Long and unusual names', 'Names wrap, and are never cut or shrunk')}
+    ${capd(icloudOff(), 'iCloud is off', 'Found in Settings. Never a pop-up')}
+    ${capd(noAccess(), 'Contacts not allowed', 'Two ways forward')}
+  </div>
+  <div class="rules">
+    <div><h3>Later</h3><ul>
+      <li>From a swipe, the person’s menu, the Watch or the Mac.</li>
+      <li>The person comes back <b>1 week</b> later, with the date shown.</li>
+      <li><b>Undo</b> stays for a few seconds. No confirmation question.</li></ul></div>
+    <div><h3>Names and initials</h3><ul>
+      <li>Long names wrap onto more lines. They are never cut short or shrunk.</li>
+      <li>Two people can share initials. The name and photo tell them apart.</li>
+      <li>Initials come from Apple’s own name rules, so 田中 and Mum both work.</li></ul></div>
+    <div><h3>iCloud sync, four states</h3><ul>
+      <li><b>Up to date:</b> the time of the last sync.</li>
+      <li><b>Waiting for a connection:</b> saved here, sent when you’re back online.</li>
+      <li><b>Off:</b> not signed in to iCloud (drawn above).</li>
+      <li><b>iCloud storage is full:</b> says so, with a link to manage it.</li></ul></div>
+  </div>${footer}`;
+} else if (B === '6') {
+  root.innerHTML = `<div class="top"><h1>Been a While · dark sheets, widgets and Watch</h1><p>The sheets at night, the Lock Screen, every widget state, StandBy and the Watch face.</p></div>
+  <div class="grid">
+    ${capd(addAs('dk'), 'Choose a group · dark', 'Same sheet, warm charcoal')}
+    ${capd(reached('dk'), 'Back from Messages · dark', 'Bright coral button, dark label')}
+    ${capd(shell(editBody(), 'dk'), 'Edit · dark', 'Rows and the note card')}
+    ${capd(lockWidgets(), 'Lock Screen widgets', 'One colour: shape carries the meaning')}
+  </div>
+  <div class="wrow">
+    ${wtile(wsmall(`${whead()}<div class="nm" style="font-size:19px;margin-top:auto;line-height:1.2">Choose your people</div><div class="ls">Open Been a While to start</div>`), 'Before setup', 'Says what to do next')}
+    ${wtile(wsmall(`${whead()}<div class="nm" style="font-size:19px;margin-top:auto;line-height:1.2">No one today</div><div class="ls">Next list on Friday</div>`), 'No one today', 'Words only. No ring without a person')}
+    ${wtile(wsmall(`${whead()}<div class="nm" style="font-size:19px;margin-top:auto;line-height:1.2">That's everyone for today</div><div class="ls">Back in touch with 3 people</div>`), 'All done', 'The same quiet finish')}
+    ${wtile(`<div class="widget" style="width:364px;height:170px;padding:12px 18px">${whead('2 people')}
+      <div class="mi" style="padding:9px 0">${ring(44, 1, 'AR', { sw: 4 })}<div><div class="nm" style="font-size:16px">Aditi Rao</div><div class="ls" style="margin-top:0">In touch today · Undo</div></div><div class="tick on" style="width:44px;height:44px"><span style="width:22px;height:22px;display:flex">${I.check}</span></div></div>
+      <div class="mi" style="padding:9px 0">${ring(44, 0, 'BC', { sw: 4 })}<div><div class="nm" style="font-size:16px">Ben Carter</div><div class="ls" style="margin-top:0">9 weeks ago</div></div><div class="ok" style="width:44px;height:44px"></div></div></div>`, 'Just after a tap', 'The ring fills, and Undo stays a moment')}
+    ${wtile(wsmall(`<div style="text-align:center;margin:auto">${ring(70, 0, 'AR', { sw: 6, color: '#fff', track: 'rgba(255,255,255,.32)', fill: '#fff' })}<div class="nm" style="margin-top:8px;font-size:16px;color:#fff">Aditi Rao</div><div style="font-size:13px;color:rgba(255,255,255,.86)">5 months ago</div></div>`, 'background:rgba(34,24,18,.5);border:1px solid rgba(255,255,255,.3);box-shadow:none'), 'Tinted or clear Home Screen', 'One colour, still readable')}
+  </div>
+  <div class="wrow">
+    ${capd(`<div class="standby"><div class="sbt">${ring(108, 0, 'AR', { sw: 9, color: '#FF7A3D', track: '#54483E', fill: WH })}<div style="font-size:24px;font-weight:600;margin-top:12px">Aditi Rao</div><div style="font-size:17px;color:#B0A69B">5 months ago</div></div><div class="sbt" style="background:#000"><div style="font-size:104px;font-weight:700;letter-spacing:-4px;line-height:1">9:41</div><div style="font-size:20px;color:#B0A69B;margin-top:6px">Wednesday 9 December</div></div></div>`, 'StandBy', 'On a charger at night: one person, large')}
+    ${capd(watch(`<div style="font-size:13px;font-weight:600;color:#FF8A50;padding:0 6px">WED 9</div><div style="font-size:60px;font-weight:600;letter-spacing:-2px;line-height:1.1;padding:0 4px">10:09</div>
+      <div class="wr" style="margin-top:6px">${ring(34, 0, 'AR', { sw: 4, fill: WH })}<div>Aditi Rao<small>and 2 more people</small></div></div>
+      <div style="display:flex;justify-content:space-between;padding:2px 14px 0">${ring(40, 0, 'AR', { sw: 4, fill: WH })}<i style="width:40px;height:40px;border-radius:50%;background:#221D19"></i><i style="width:40px;height:40px;border-radius:50%;background:#221D19"></i></div>`, 'padding-top:12px'), 'Watch face', 'A wide slot or a round one')}
+    ${capd(watch(`<div style="font-size:16px;font-weight:600">Aditi Rao</div><div style="font-size:13px;color:#B0A69B;margin-top:2px">Back on 16 December</div><div class="wb" style="background:#2E2722;margin-top:30px">Undo</div>`, 'text-align:center;padding-top:44px'), 'Watch · after Later', 'The date, and Undo')}
+    ${capd(watch(`<div style="font-size:19px;font-weight:600;line-height:1.2">That's everyone for today</div><div style="font-size:13px;color:#B0A69B;margin-top:8px">Back in touch with 3 people</div>`, 'text-align:center;padding-top:62px'), 'Watch · all done', 'Nothing left to tap')}
+  </div>${footer}`;
+} else {
+  root.innerHTML = `<div class="top"><h1>Been a While · largest text, more contrast, other languages</h1><p>The same screens under the three settings that break most apps.</p></div>
+  <div class="grid">
+    ${capd(axToday(), 'Today · largest text', 'Cards restack. Message gets a label')}
+    ${capd(axPerson(), 'Person · largest text', 'Left-aligned, one button per row')}
+    ${capd(axSheet(), 'Sheet · largest text', 'The main button stays put. The rest scrolls')}
+    ${capd(axSettings(), 'Settings · largest text', 'Each value sits under its label')}
+    ${capd(today('hc'), 'Increase Contrast · light', 'Darker text and ring, outlined cards')}
+    ${capd(today('dk hc'), 'Increase Contrast · dark', 'Lighter text and ring, outlined cards')}
+    ${capd(todayL(DE, 'de'), 'German', 'The longest words. Lines wrap, nothing is cut')}
+    ${capd(todayL(JA, 'ja'), 'Japanese', 'Family name in the ring, no initials')}
+  </div>
+  <div class="rules">
+    <div><h3>Largest text</h3><ul>
+      <li>Drawn at Apple’s biggest setting, where body text is <b>53 points</b>.</li>
+      <li>Nothing is cut off or hidden. Screens get longer and scroll.</li>
+      <li>The tab bar keeps its size. Holding a tab shows it large, as in Apple’s apps.</li></ul></div>
+    <div><h3>Increase Contrast</h3><ul>
+      <li>A second set of the same colours, picked by the system setting.</li>
+      <li>Cards and buttons gain an outline, so edges don’t rely on a soft tint.</li>
+      <li>The ring’s shapes stay the same, so colour is never the only signal.</li></ul></div>
+    <div><h3>Languages</h3><ul>
+      <li>These translations are <b>drafts to test the layout</b>. Native speakers write the real ones.</li>
+      <li>Dates, numbers, names and plurals come from the system’s own rules.</li>
+      <li>Layouts flip for right-to-left languages, ready for Arabic and Hebrew later.</li></ul></div>
+  </div>${footer}`;
+}
+</script>
+</body>
+</html>

@@ -2,4 +2,5 @@
 // Your team ID is in Xcode → Settings → Accounts, or at developer.apple.com under Membership.
 DEVELOPMENT_TEAM = ABCDE12345
 // Any ID you own, in reverse-domain form. It has to be unique across the App Store.
-PRODUCT_BUNDLE_IDENTIFIER = com.yourname.keepintouch
+// The widgets, the app group and the iCloud container take their names from it.
+APP_BUNDLE_ID = com.yourname.keepintouch

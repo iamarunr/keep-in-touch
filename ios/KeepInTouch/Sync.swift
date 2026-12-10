@@ -4,15 +4,8 @@ import Foundation
 import Observation
 import SwiftData
 
-/// Where people and check-ins are kept: on this device only, or on this device and in the
-/// person's own iCloud account (their private CloudKit database), which syncs their devices.
-enum Storage {
-    /// Whether this launch opened the store with iCloud sync. Fixed until the app restarts.
-    private(set) static var syncing = false
-
-    /// Why the synced store couldn't be opened at launch, if it couldn't.
-    private(set) static var failure: String?
-
+// `Storage` itself, which opens the data store, is in `Common/Store.swift`.
+extension Storage {
     /// Asks iCloud itself whether this device has a usable account.
     static func accountStatus() async -> CKAccountStatus {
         do {
@@ -24,34 +17,13 @@ enum Storage {
             return .couldNotDetermine
         }
     }
-
-    static func makeContainer() -> ModelContainer {
-        let schema = Schema([Person.self, CheckIn.self])
-        let wanted = UserDefaults.standard.object(forKey: Keys.iCloudSync) as? Bool ?? true
-        if wanted {
-            do {
-                let synced = try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, cloudKitDatabase: .automatic))
-                syncing = true
-                return synced
-            } catch {
-                failure = String(describing: error)
-                print("iCloud store failed to open: \(error)")
-            }
-        }
-        // The same store file either way, so turning sync off or on never loses what's on the device.
-        do {
-            return try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, cloudKitDatabase: .none))
-        } catch {
-            fatalError("Couldn't open the data store: \(error)")
-        }
-    }
 }
 
-/// Copies the settings that should match on every device (how often, weekly goal, country code)
+/// Copies the settings that should match on every device (how often, people per day, country code)
 /// to and from iCloud's key-value store. Reminder settings stay per device.
 @MainActor
 enum SettingsSync {
-    private static let keys = [Keys.cadA, Keys.cadB, Keys.cadC, Keys.cadD, Keys.goal, Keys.countryCode]
+    private static let keys = [Keys.cadA, Keys.cadB, Keys.cadC, Keys.cadD, Keys.perDay, Keys.countryCode]
     private static var started = false
 
     static func start() {
